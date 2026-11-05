@@ -42,7 +42,6 @@ usuario y la guarda únicamente en `sessionStorage`.
 | PATCH | `/videojuegos/:id` | Sí | Modifica un videojuego |
 | DELETE | `/videojuegos/:id` | Sí | Elimina un videojuego y sus reseñas |
 | GET | `/usuarios` | No | Lista de usuarios |
-| POST | `/usuarios` | Sí | Crea un usuario |
 | GET | `/resenyas` | No | Lista de reseñas |
 | POST | `/resenyas` | Sí | Crea una reseña |
 | DELETE | `/resenyas/:id` | Sí | Elimina una reseña |

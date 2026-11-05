@@ -15,7 +15,7 @@ Aplicación web de biblioteca de videojuegos y reseñas construida con **React +
 - Filtros por nombre y género.
 - Formularios controlados con validación y conversión de tipos.
 - Estados de carga, error y ausencia de datos.
-- Tratamiento de errores HTTP (401, 400, 404, 409, 500) y fallos de red.
+- Tratamiento de errores HTTP (401, 400, 404, 500) y fallos de red.
 - Protección de escrituras mediante la cabecera `x-api-key`.
 - Clave de edición temporal guardada únicamente en `sessionStorage`.
 - Estilos propios, tema oscuro y HTML semántico.
@@ -108,9 +108,7 @@ gameshelf-frontend/
 │   │   ├── ConfirmDialog.jsx
 │   │   ├── FiltrosVideojuegos.jsx
 │   │   ├── ResenyaForm.jsx
-│   │   ├── ResenyaItem.jsx
 │   │   ├── ResenyaLista.jsx
-│   │   ├── VideojuegoCard.jsx
 │   │   ├── VideojuegoForm.jsx
 │   │   └── VideojuegoLista.jsx
 │   ├── services/
@@ -137,7 +135,7 @@ gameshelf-frontend/
 
 - `videojuegos`, `usuarios`, `resenyas`.
 - `cargando`, `errorCarga`, `errorAccion`, `aviso`.
-- `clave`, `accionEnCurso`.
+- `clave`, `accionEnCurso`, `recarga`.
 - `videojuegoEditando`, `confirmacion`.
 - `busqueda`, `genero`.
 
@@ -159,22 +157,30 @@ Las listas se renderizan con `map` y clave estable:
 ### Carga inicial
 
 ```jsx
-const cargarDatos = useCallback(async () => {
-  const [v, u, r] = await Promise.allSettled([
-    listarVideojuegos(),
-    listarUsuarios(),
-    listarResenyas(),
-  ])
-  // Solo se reemplaza cada colección si su petición fue correcta.
-}, [])
-
+// El efecto se repite cuando cambia "recarga".
 useEffect(() => {
+  let cancelado = false
+
+  async function cargarDatos() {
+    const [v, u, r] = await Promise.allSettled([
+      listarVideojuegos(),
+      listarUsuarios(),
+      listarResenyas(),
+    ])
+    // Solo se reemplaza cada colección si su petición fue correcta.
+  }
+
   cargarDatos()
-}, [cargarDatos])
+
+  return () => {
+    cancelado = true
+  }
+}, [recarga])
 ```
 
 - `useEffect` se usa porque cargar datos es un efecto secundario de red.
-- `useCallback` mantiene estable `cargarDatos` y evita repetir el efecto en cada render.
+- El botón «Recargar datos» incrementa `recarga` y vuelve a lanzar el efecto.
+- El booleano `cancelado` evita actualizar el estado si el componente se desmonta.
 - `Promise.allSettled` permite conservar los datos que sí se hayan cargado si otra colección falla.
 - En desarrollo, React `StrictMode` ejecuta el efecto dos veces y se ven GET duplicados. Es normal y no ocurre en producción.
 
@@ -200,7 +206,7 @@ x-api-key: <clave configurada en el Backend>
 Content-Type: application/json
 ```
 
-La capa `services/api.js` añade las cabeceras, serializa el cuerpo, interpreta las respuestas y lanza `ApiError` con el código HTTP.
+La capa `services/api.js` añade las cabeceras, serializa el cuerpo, interpreta las respuestas y lanza un `Error` con la propiedad `status` y el código HTTP.
 
 ---
 
@@ -232,7 +238,7 @@ La capa `services/api.js` añade las cabeceras, serializa el cuerpo, interpreta 
 | Fallo total de GET con datos previos | Los datos permanecen y aparece un aviso |
 | Fallo total sin datos | Mensaje dentro de la lista y opción de recargar |
 | Error 401 | «Clave de edición incorrecta o ausente (401)…» |
-| Error 400/404/409/500 | Mensaje devuelto por la API |
+| Error 400/404/500 | Mensaje devuelto por la API |
 | Error de red | «No se pudo contactar con el servidor…» |
 | Lista vacía | Mensaje específico; si hay filtros, indica que no hay coincidencias |
 | Operación en curso | Botones deshabilitados y texto «Guardando…», «Publicando…» o «Eliminando…» |
@@ -280,7 +286,7 @@ Comprobado:
 | R2. Conexión real y CORS con preflight | `services/api.js`, configuración CORS del Backend |
 | R3. `VITE_API_URL` | `.env.example`, `services/api.js` |
 | R4. Componentes y `services/` | `src/components/` y `src/services/api.js` |
-| R5. ≥3 componentes propios con props | 11 componentes, todos reciben props |
+| R5. ≥3 componentes propios con props | 9 componentes, todos reciben props |
 | R6. `useState` sin mutar | `App.jsx` y formularios |
 | R7. `useEffect` justificado | Carga inicial y listener de `ConfirmDialog` |
 | R8. `map` con key estable | `VideojuegoLista.jsx`, `ResenyaLista.jsx` |
@@ -323,10 +329,11 @@ En las capturas de Network la clave aparece enmascarada.
 
 ### Documentación de la entrega
 
-- `docs/memoria.pdf` — memoria de la Fase 2 (6 páginas, 11 apartados).
-- `docs/memoria.html` — fuente editable de la memoria.
-- `docs/defensa-oral.md` — guion de exposición y preguntas probables.
+- `docs/memoria.pdf` — memoria de la Fase 2 (6 páginas, formato de la plantilla del IES Julio Verne).
 - `docs/capturas/` — evidencias 01–11.
+
+La memoria también se entrega en PDF junto al zip, en la carpeta de entrega.
+No se incluye la fuente HTML ni el guion de defensa oral.
 
 ---
 

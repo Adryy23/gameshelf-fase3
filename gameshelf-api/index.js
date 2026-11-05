@@ -4,18 +4,14 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
-const crypto = require("crypto");
 const { PrismaClient } = require("@prisma/client");
 
 const app = express();
 const prisma = new PrismaClient();
 const PORT = Number(process.env.PORT) || 3000;
 
-// ---------------------------------------------------------------------------
-// Configuración de CORS
-// ---------------------------------------------------------------------------
-// El Frontend corre en http://localhost:5173 (Vite). Se admite una lista
-// separada por comas para poder usar también 127.0.0.1 si hiciera falta.
+// El Frontend corre en http://localhost:5173. Se permite también 127.0.0.1
+// por si se abre desde esa dirección.
 const origenesPermitidos = (process.env.CORS_ORIGIN || "http://localhost:5173")
     .split(",")
     .map((origen) => origen.trim())
@@ -23,22 +19,9 @@ const origenesPermitidos = (process.env.CORS_ORIGIN || "http://localhost:5173")
 
 app.disable("x-powered-by");
 app.use(express.json());
-
-// El paquete cors responde automáticamente a las peticiones preflight
-// (OPTIONS). Es imprescindible permitir la cabecera x-api-key para que el
-// navegador no bloquee los POST/PATCH/DELETE protegidos.
 app.use(
     cors({
-        origin(origin, callback) {
-            // Las herramientas como curl no envían Origin y también se admiten.
-            if (!origin || origenesPermitidos.includes(origin)) {
-                return callback(null, true);
-            }
-
-            return callback(
-                new Error(`Origen no permitido por CORS: ${origin}`)
-            );
-        },
+        origin: origenesPermitidos,
         methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allowedHeaders: ["Content-Type", "x-api-key"],
         optionsSuccessStatus: 204
@@ -61,12 +44,7 @@ function esNoEncontrado(error) {
     return error && error.code === "P2025";
 }
 
-function esDuplicado(error) {
-    return error && error.code === "P2002";
-}
-
 // Comprueba la clave de edición que viaja en la cabecera x-api-key.
-// La clave real vive únicamente en backend/.env, nunca en el Frontend.
 function requiereClave(req, res, next) {
     const claveEsperada = process.env.API_KEY;
 
@@ -76,15 +54,7 @@ function requiereClave(req, res, next) {
         });
     }
 
-    const claveRecibida = req.get("x-api-key") || "";
-    const bufferEsperado = Buffer.from(claveEsperada);
-    const bufferRecibido = Buffer.from(claveRecibida);
-
-    const coincide =
-        bufferEsperado.length === bufferRecibido.length &&
-        crypto.timingSafeEqual(bufferEsperado, bufferRecibido);
-
-    if (!coincide) {
+    if (req.get("x-api-key") !== claveEsperada) {
         return res.status(401).json({
             error: "Clave de edición no válida o ausente."
         });
@@ -161,33 +131,6 @@ function leerDatosResenya(cuerpo) {
     };
 }
 
-function leerDatosUsuario(cuerpo) {
-    if (!cuerpo || typeof cuerpo !== "object" || Array.isArray(cuerpo)) {
-        return { error: "El cuerpo de la petición debe ser un objeto JSON." };
-    }
-
-    if (!textoValido(cuerpo.nombre)) {
-        return { error: "El nombre del usuario es obligatorio." };
-    }
-
-    if (!textoValido(cuerpo.correo)) {
-        return { error: "El correo del usuario es obligatorio." };
-    }
-
-    const correo = cuerpo.correo.trim().toLowerCase();
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
-        return { error: "El correo no tiene un formato válido." };
-    }
-
-    return {
-        datos: {
-            nombre: cuerpo.nombre.trim(),
-            correo
-        }
-    };
-}
-
 // ---------------------------------------------------------------------------
 // Rutas públicas de lectura (GET)
 // ---------------------------------------------------------------------------
@@ -201,7 +144,6 @@ app.get("/", (req, res) => {
             "POST /videojuegos (protegido)",
             "PATCH /videojuegos/:id (protegido)",
             "DELETE /videojuegos/:id (protegido)",
-            "POST /usuarios (protegido)",
             "POST /resenyas (protegido)",
             "DELETE /resenyas/:id (protegido)"
         ]
@@ -351,33 +293,6 @@ app.delete("/videojuegos/:id", requiereClave, async (req, res) => {
 });
 
 // ---------------------------------------------------------------------------
-// Usuarios: alta protegida
-// ---------------------------------------------------------------------------
-app.post("/usuarios", requiereClave, async (req, res) => {
-    const { datos, error } = leerDatosUsuario(req.body);
-
-    if (error) {
-        return res.status(400).json({ error });
-    }
-
-    try {
-        const usuario = await prisma.usuario.create({ data: datos });
-        return res.status(201).json(usuario);
-    } catch (error) {
-        if (esDuplicado(error)) {
-            return res.status(409).json({
-                error: "Ya existe un usuario con ese correo."
-            });
-        }
-
-        console.error(error);
-        return res.status(500).json({
-            error: "Error al añadir el usuario."
-        });
-    }
-});
-
-// ---------------------------------------------------------------------------
 // Reseñas: alta y borrado protegidos
 // ---------------------------------------------------------------------------
 app.post("/resenyas", requiereClave, async (req, res) => {
@@ -450,10 +365,6 @@ app.use((req, res) => {
 });
 
 app.use((error, req, res, next) => {
-    if (error.message && error.message.startsWith("Origen no permitido por CORS")) {
-        return res.status(403).json({ error: error.message });
-    }
-
     if (error.type === "entity.parse.failed") {
         return res.status(400).json({ error: "El cuerpo JSON no es válido." });
     }

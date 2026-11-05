@@ -1,5 +1,3 @@
-import VideojuegoCard from './VideojuegoCard.jsx'
-
 function VideojuegoLista({
   videojuegos,
   resenyas,
@@ -56,14 +54,54 @@ function VideojuegoLista({
 
         return (
           <li key={videojuego.id}>
-            <VideojuegoCard
-              videojuego={videojuego}
-              totalResenyas={resenyasDelJuego.length}
-              media={media}
-              ocupado={ocupado}
-              onEditar={onEditar}
-              onEliminar={onEliminar}
-            />
+            <article className="tarjeta-videojuego">
+              <div className="tarjeta-cabecera">
+                <div>
+                  <h3>{videojuego.nombre}</h3>
+                  <p className="meta">
+                    <span className="etiqueta">{videojuego.genero}</span>
+                    <span className="etiqueta etiqueta-plataforma">
+                      {videojuego.plataforma}
+                    </span>
+                  </p>
+                </div>
+
+                <div
+                  className="puntuacion"
+                  aria-label={`Nota media: ${media === null ? 'sin reseñas' : `${media} de 5`}`}
+                  title={`Nota media: ${media === null ? 'sin reseñas' : `${media} de 5`}`}
+                >
+                  {media ?? '—'} <span aria-hidden="true">★</span>
+                </div>
+              </div>
+
+              <p className="resenya-resumen">
+                {resenyasDelJuego.length === 0
+                  ? 'Sin reseñas todavía.'
+                  : `${resenyasDelJuego.length} ${
+                      resenyasDelJuego.length === 1 ? 'reseña' : 'reseñas'
+                    } · media ${media}/5`}
+              </p>
+
+              <div className="tarjeta-acciones">
+                <button
+                  type="button"
+                  className="boton secundario boton-pequeno"
+                  onClick={() => onEditar(videojuego)}
+                  disabled={ocupado}
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  className="boton peligro-suave boton-pequeno"
+                  onClick={() => onEliminar(videojuego)}
+                  disabled={ocupado}
+                >
+                  Eliminar
+                </button>
+              </div>
+            </article>
           </li>
         )
       })}

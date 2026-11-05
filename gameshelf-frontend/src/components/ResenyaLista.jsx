@@ -1,5 +1,3 @@
-import ResenyaItem from './ResenyaItem.jsx'
-
 function ResenyaLista({
   resenyas,
   videojuegos,
@@ -9,13 +7,6 @@ function ResenyaLista({
   ocupado,
   onEliminar,
 }) {
-  const videojuegosPorId = new Map(
-    videojuegos.map((videojuego) => [videojuego.id, videojuego]),
-  )
-  const usuariosPorId = new Map(
-    usuarios.map((usuario) => [usuario.id, usuario]),
-  )
-
   if (cargando) {
     return (
       <p className="estado" role="status">
@@ -44,17 +35,45 @@ function ResenyaLista({
 
   return (
     <ul className="lista-resenyas">
-      {resenyas.map((resenya) => (
-        <li key={resenya.id}>
-          <ResenyaItem
-            resenya={resenya}
-            videojuego={videojuegosPorId.get(resenya.videojuegoId)}
-            usuario={usuariosPorId.get(resenya.usuarioId)}
-            ocupado={ocupado}
-            onEliminar={onEliminar}
-          />
-        </li>
-      ))}
+      {resenyas.map((resenya) => {
+        const videojuego = videojuegos.find(
+          (item) => item.id === resenya.videojuegoId,
+        )
+        const usuario = usuarios.find((item) => item.id === resenya.usuarioId)
+
+        return (
+          <li key={resenya.id}>
+            <article className="tarjeta-resenya">
+              <div className="resenya-cabecera">
+                <h3>{videojuego ? videojuego.nombre : 'Videojuego eliminado'}</h3>
+                <span
+                  className="estrellas"
+                  aria-label={`${resenya.puntuacion} de 5 estrellas`}
+                >
+                  <span aria-hidden="true">
+                    {'★'.repeat(resenya.puntuacion)}
+                    {'☆'.repeat(5 - resenya.puntuacion)}
+                  </span>
+                </span>
+              </div>
+
+              <p className="resenya-comentario">{resenya.comentario}</p>
+
+              <div className="resenya-pie">
+                <span>{usuario ? usuario.nombre : 'Usuario desconocido'}</span>
+                <button
+                  type="button"
+                  className="boton peligro-suave boton-pequeno"
+                  onClick={() => onEliminar(resenya)}
+                  disabled={ocupado}
+                >
+                  Eliminar reseña
+                </button>
+              </div>
+            </article>
+          </li>
+        )
+      })}
     </ul>
   )
 }

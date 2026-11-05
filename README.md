@@ -7,7 +7,6 @@ Repositorio de trabajo de la **Fase 2 (Frontend React + Vite)** del proyecto Gam
 ```text
 gameshelf-api/       Backend Express + Prisma + SQLite (Fase 1 actualizado)
 gameshelf-frontend/  Frontend React + Vite (Fase 2)
-docs/                Documentación de contexto y entrega
 ```
 
 ---
@@ -46,9 +45,7 @@ Introducir en la interfaz la misma clave configurada en `API_KEY` para habilitar
 ## Documentación
 
 - [README detallado del Frontend](gameshelf-frontend/README.md)
-- [AGENT.md — contexto completo del proyecto](docs/AGENT.md)
-- [Memoria PDF](gameshelf-frontend/docs/memoria.pdf) y [fuente HTML](gameshelf-frontend/docs/memoria.html)
-- [Guion de defensa oral](gameshelf-frontend/docs/defensa-oral.md)
+- [Memoria PDF](gameshelf-frontend/docs/memoria.pdf)
 - `gameshelf-frontend/docs/capturas/` — evidencias de interfaz y Network.
 
 ---
@@ -87,11 +84,15 @@ El zip debe excluir:
 - `.git/`
 - `gameshelf-api/backend/` (prueba antigua no utilizada)
 
-Archivo de entrega:
+Archivos de entrega:
 
 ```text
 Botonero_Adrian_Fase2.zip
+Botonero_Adrian_Fase2.pdf
 ```
+
+El PDF de la memoria se entrega junto al zip, en la misma carpeta. Dentro del
+zip también se incluye una copia en `gameshelf-frontend/docs/memoria.pdf`.
 
 ---
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Aviso from './components/Aviso.jsx'
 import Cabecera from './components/Cabecera.jsx'
 import ConfirmDialog from './components/ConfirmDialog.jsx'
@@ -28,6 +28,7 @@ function App() {
   const [resenyas, setResenyas] = useState([])
 
   const [cargando, setCargando] = useState(true)
+  const [recarga, setRecarga] = useState(0)
   const [errorCarga, setErrorCarga] = useState('')
   const [errorAccion, setErrorAccion] = useState('')
   const [aviso, setAviso] = useState('')
@@ -41,53 +42,63 @@ function App() {
   const [busqueda, setBusqueda] = useState('')
   const [genero, setGenero] = useState('')
 
-  // Carga inicial de las tres colecciones. Promise.allSettled permite que un
-  // fallo parcial no impida mostrar los datos que sí hayan llegado.
-  const cargarDatos = useCallback(async () => {
-    setCargando(true)
-    setErrorCarga('')
-
-    const [resultadoVideojuegos, resultadoUsuarios, resultadoResenyas] =
-      await Promise.allSettled([
-        listarVideojuegos(),
-        listarUsuarios(),
-        listarResenyas(),
-      ])
-
-    const fallos = []
-
-    if (resultadoVideojuegos.status === 'fulfilled') {
-      setVideojuegos(resultadoVideojuegos.value)
-    } else {
-      fallos.push(
-        `videojuegos (${obtenerMensajeError(resultadoVideojuegos.reason)})`,
-      )
-    }
-
-    if (resultadoUsuarios.status === 'fulfilled') {
-      setUsuarios(resultadoUsuarios.value)
-    } else {
-      fallos.push(`usuarios (${obtenerMensajeError(resultadoUsuarios.reason)})`)
-    }
-
-    if (resultadoResenyas.status === 'fulfilled') {
-      setResenyas(resultadoResenyas.value)
-    } else {
-      fallos.push(`reseñas (${obtenerMensajeError(resultadoResenyas.reason)})`)
-    }
-
-    if (fallos.length > 0) {
-      setErrorCarga(
-        `No se han podido cargar todos los datos: ${fallos.join('; ')}.`,
-      )
-    }
-
-    setCargando(false)
-  }, [])
-
+  // Carga las tres colecciones. El efecto se repite cuando cambia "recarga",
+  // que es lo que provoca el botón "Recargar datos".
   useEffect(() => {
+    let cancelado = false
+
+    async function cargarDatos() {
+      setCargando(true)
+      setErrorCarga('')
+
+      const [resultadoVideojuegos, resultadoUsuarios, resultadoResenyas] =
+        await Promise.allSettled([
+          listarVideojuegos(),
+          listarUsuarios(),
+          listarResenyas(),
+        ])
+
+      if (cancelado) {
+        return
+      }
+
+      const fallos = []
+
+      if (resultadoVideojuegos.status === 'fulfilled') {
+        setVideojuegos(resultadoVideojuegos.value)
+      } else {
+        fallos.push(
+          `videojuegos (${obtenerMensajeError(resultadoVideojuegos.reason)})`,
+        )
+      }
+
+      if (resultadoUsuarios.status === 'fulfilled') {
+        setUsuarios(resultadoUsuarios.value)
+      } else {
+        fallos.push(`usuarios (${obtenerMensajeError(resultadoUsuarios.reason)})`)
+      }
+
+      if (resultadoResenyas.status === 'fulfilled') {
+        setResenyas(resultadoResenyas.value)
+      } else {
+        fallos.push(`reseñas (${obtenerMensajeError(resultadoResenyas.reason)})`)
+      }
+
+      if (fallos.length > 0) {
+        setErrorCarga(
+          `No se han podido cargar todos los datos: ${fallos.join('; ')}.`,
+        )
+      }
+
+      setCargando(false)
+    }
+
     cargarDatos()
-  }, [cargarDatos])
+
+    return () => {
+      cancelado = true
+    }
+  }, [recarga])
 
   const estadoApi = cargando ? 'cargando' : errorCarga ? 'error' : 'ok'
 
@@ -108,7 +119,7 @@ function App() {
     }
   }
 
-  const guardarClave = useCallback((nuevaClave) => {
+  function guardarClave(nuevaClave) {
     const claveLimpia = nuevaClave.trim()
     setClave(claveLimpia)
     guardarClaveSesion(claveLimpia)
@@ -118,7 +129,7 @@ function App() {
         ? 'Clave guardada en sessionStorage para esta pestaña.'
         : 'Clave eliminada de esta pestaña. La aplicación queda en modo lectura.',
     )
-  }, [])
+  }
 
   function olvidarClave() {
     guardarClave('')
@@ -188,9 +199,9 @@ function App() {
     })
   }
 
-  const cancelarConfirmacion = useCallback(() => {
+  function cancelarConfirmacion() {
     setConfirmacion(null)
-  }, [])
+  }
 
   async function confirmarEliminacion() {
     if (!confirmacion) {
@@ -321,7 +332,7 @@ function App() {
             <button
               type="button"
               className="boton secundario"
-              onClick={cargarDatos}
+              onClick={() => setRecarga((valor) => valor + 1)}
               disabled={cargando}
             >
               {cargando ? 'Cargando…' : 'Recargar datos'}
