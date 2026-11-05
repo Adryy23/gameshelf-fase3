@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GameShelf Fase 2 · Memoria</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 13mm 13mm 16mm 13mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 9.6pt;
+        line-height: 1.32;
+        color: #1f2937;
+        background: #ffffff;
+      }
+
+      .page {
+        break-after: page;
+        page-break-after: always;
+        min-height: 260mm;
+      }
+
+      .page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      table,
+      figure {
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: 24pt;
+        line-height: 1.05;
+        margin-bottom: 2mm;
+        letter-spacing: -0.5px;
+        color: #111827;
+      }
+
+      h2 {
+        font-size: 13pt;
+        line-height: 1.2;
+        margin: 4mm 0 2mm;
+        padding-bottom: 1.2mm;
+        border-bottom: 1.5px solid #84cc16;
+        color: #111827;
+      }
+
+      h3 {
+        font-size: 10pt;
+        margin: 2.5mm 0 1mm;
+        color: #365314;
+      }
+
+      p {
+        margin-bottom: 2mm;
+      }
+
+      ul {
+        margin: 0 0 2mm 4.5mm;
+        padding: 0;
+      }
+
+      li {
+        margin-bottom: 0.7mm;
+      }
+
+      code {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 0.92em;
+        background: #f3f4f6;
+        border: 1px solid #e5e7eb;
+        border-radius: 2px;
+        padding: 0 0.6mm;
+      }
+
+      .cover {
+        border: 1px solid #d1d5db;
+        border-top: 7px solid #84cc16;
+        padding: 9mm 9mm 8mm;
+        margin-bottom: 5mm;
+        background: #fcfdfa;
+      }
+
+      .eyebrow {
+        font-size: 8pt;
+        font-weight: 700;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        color: #4d7c0f;
+        margin-bottom: 2mm;
+      }
+
+      .subtitle {
+        font-size: 11pt;
+        color: #4b5563;
+        margin-bottom: 4mm;
+      }
+
+      .meta {
+        display: flex;
+        gap: 8mm;
+        flex-wrap: wrap;
+        font-size: 8.7pt;
+        color: #4b5563;
+        border-top: 1px solid #e5e7eb;
+        padding-top: 3mm;
+      }
+
+      .meta strong {
+        color: #111827;
+      }
+
+      .lead {
+        font-size: 10pt;
+        color: #374151;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5mm;
+      }
+
+      .diagram {
+        display: grid;
+        grid-template-columns: 1.15fr 0.75fr 1.15fr 0.55fr 0.95fr;
+        align-items: center;
+        gap: 2mm;
+        padding: 4mm 3mm;
+        border: 1px solid #d1d5db;
+        border-radius: 3px;
+        background: #f9fafb;
+        margin: 3mm 0 2mm;
+      }
+
+      .node {
+        border: 1px solid #9ca3af;
+        border-radius: 3px;
+        background: #ffffff;
+        padding: 3mm 2.5mm;
+        text-align: center;
+      }
+
+      .node strong {
+        display: block;
+        font-size: 9.5pt;
+        color: #111827;
+        margin-bottom: 1mm;
+      }
+
+      .node span {
+        display: block;
+        font-size: 7.7pt;
+        line-height: 1.25;
+        color: #4b5563;
+      }
+
+      .arrow {
+        text-align: center;
+        font-size: 7.4pt;
+        line-height: 1.25;
+        color: #4d7c0f;
+        font-weight: 700;
+      }
+
+      .arrow::before {
+        content: "→";
+        display: block;
+        font-size: 17pt;
+        line-height: 1;
+        color: #65a30d;
+        margin-bottom: 1mm;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.5mm 0 2.5mm;
+        font-size: 8.2pt;
+        line-height: 1.25;
+      }
+
+      th {
+        background: #ecfccb;
+        color: #1f2937;
+        text-align: left;
+        font-weight: 700;
+        border: 1px solid #d1d5db;
+        padding: 1.4mm 1.8mm;
+      }
+
+      td {
+        border: 1px solid #d1d5db;
+        padding: 1.25mm 1.8mm;
+        vertical-align: top;
+      }
+
+      tbody tr:nth-child(even) {
+        background: #f9fafb;
+      }
+
+      .compact td,
+      .compact th {
+        padding: 1mm 1.5mm;
+        font-size: 7.9pt;
+      }
+
+      .tree {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 8.15pt;
+        line-height: 1.38;
+        background: #111827;
+        color: #d9f99d;
+        border-radius: 3px;
+        padding: 3.5mm 4mm;
+        margin: 1.5mm 0 3mm;
+        white-space: pre;
+      }
+
+      .note {
+        border-left: 3px solid #84cc16;
+        background: #f7fee7;
+        padding: 2.5mm 3mm;
+        margin: 2mm 0;
+        font-size: 8.7pt;
+        color: #365314;
+      }
+
+      .warning {
+        border-left: 3px solid #f59e0b;
+        background: #fffbeb;
+        padding: 2.5mm 3mm;
+        margin: 2mm 0;
+        font-size: 8.7pt;
+        color: #78350f;
+      }
+
+      .figures {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3mm;
+        margin-top: 3mm;
+      }
+
+      .figure-wide {
+        width: 68%;
+        margin: 3mm auto 0;
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        border: 1px solid #9ca3af;
+        border-radius: 2px;
+      }
+
+      figcaption {
+        margin-top: 1.3mm;
+        font-size: 7.5pt;
+        line-height: 1.25;
+        color: #4b5563;
+      }
+
+      .req-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3mm;
+      }
+
+      .req-table {
+        font-size: 7.5pt;
+      }
+
+      .req-table th,
+      .req-table td {
+        padding: 0.9mm 1.2mm;
+      }
+
+      .req-table td:first-child {
+        width: 13%;
+        font-weight: 700;
+        color: #365314;
+        white-space: nowrap;
+      }
+
+      .evidence-list {
+        columns: 2;
+        column-gap: 6mm;
+        font-size: 8pt;
+        margin: 1mm 0 2mm 4.5mm;
+      }
+
+      .evidence-list li {
+        break-inside: avoid;
+        margin-bottom: 0.8mm;
+      }
+
+      .ai-line {
+        border-top: 1px solid #d1d5db;
+        border-bottom: 1px solid #d1d5db;
+        padding: 2.2mm 0;
+        font-size: 8.3pt;
+        color: #374151;
+        margin-top: 3mm;
+      }
+
+      .footer-sign {
+        margin-top: 6mm;
+        display: flex;
+        justify-content: space-between;
+        font-size: 8pt;
+        color: #6b7280;
+      }
+
+      .nowrap {
+        white-space: nowrap;
+      }
+
+      .small {
+        font-size: 8.2pt;
+      }
+
+      .center {
+        text-align: center;
+      }
+
+      .strong-green {
+        color: #4d7c0f;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============================== PAGE 1 ============================== -->
+    <section class="page">
+      <div class="cover">
+        <p class="eyebrow">Proyecto incremental · Fase 2 · Bloque 2</p>
+        <h1>GameShelf</h1>
+        <p class="subtitle">
+          Biblioteca de videojuegos y reseñas · Frontend React + Vite conectado a una API REST
+        </p>
+        <div class="meta">
+          <span><strong>Autor/a:</strong> [completar nombre y apellidos]</span>
+          <span><strong>Curso:</strong> 2026–2027</span>
+          <span><strong>Entrega:</strong> Fase 2</span>
+          <span><strong>Fecha:</strong> 05/11/2026</span>
+        </div>
+      </div>
+
+      <h2>1. Nombre y finalidad del proyecto</h2>
+      <p class="lead">
+        <strong>GameShelf</strong> es una aplicación web para gestionar una biblioteca personal de
+        videojuegos y las reseñas que distintas personas usuarias escriben sobre ellos. El proyecto
+        continúa la temática y el Backend desarrollados en la Fase 1 y añade un Frontend completo
+        construido con React y Vite.
+      </p>
+      <p>
+        La finalidad de esta fase es demostrar que se comprende la arquitectura Frontend basada en
+        componentes, el estado, los eventos y la comunicación con una API REST, aplicándolo al
+        proyecto propio. Para ello se han implementado lecturas públicas, operaciones de escritura
+        protegidas, formularios controlados, actualizaciones visibles del estado, filtros y un
+        tratamiento cuidado de la carga y de los errores.
+      </p>
+      <p>
+        El alcance funcional incluye el <strong>CRUD completo de videojuegos</strong>, la
+        <strong>publicación y eliminación de reseñas</strong> y la consulta de usuarios. Las
+        operaciones de escritura requieren una clave de edición que se guarda temporalmente en
+        <code>sessionStorage</code>. No se han utilizado datos simulados ni se ha sustituido el
+        Backend de la Fase 1.
+      </p>
+
+      <h2>2. Esquema Backend ↔ Frontend</h2>
+      <div class="diagram">
+        <div class="node">
+          <strong>Navegador</strong>
+          <span>React 19 + Vite<br />Componentes · useState<br />services/api.js</span>
+        </div>
+        <div class="arrow">
+          fetch JSON<br />
+          GET / POST / PATCH / DELETE<br />
+          x-api-key en escrituras
+        </div>
+        <div class="node">
+          <strong>API Express</strong>
+          <span>CORS + preflight OPTIONS<br />requiereClave<br />Rutas REST y validaciones</span>
+        </div>
+        <div class="arrow">Prisma<br />→</div>
+        <div class="node">
+          <strong>SQLite</strong>
+          <span>dev.db<br />Videojuego<br />Usuario · Resenya</span>
+        </div>
+      </div>
+      <p class="small">
+        El Frontend corre en <code>http://localhost:5173</code> y la API en
+        <code>http://localhost:3000</code>. El servicio centralizado <code>api.js</code> construye
+        las peticiones, añade las cabeceras y traduce los errores. Las lecturas son públicas; las
+        escrituras envían la cabecera <code>x-api-key</code>.
+      </p>
+
+      <table class="compact">
+        <thead>
+          <tr>
+            <th style="width: 24%">Variable</th>
+            <th style="width: 22%">Dónde vive</th>
+            <th>Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>VITE_API_URL</code></td>
+            <td>Frontend · <code>.env</code></td>
+            <td>URL pública de la API; se centraliza en <code>services/api.js</code>.</td>
+          </tr>
+          <tr>
+            <td><code>API_KEY</code></td>
+            <td>Backend · <code>.env</code></td>
+            <td>Clave de edición que el servidor compara con <code>x-api-key</code>. No se entrega.</td>
+          </tr>
+          <tr>
+            <td><code>CORS_ORIGIN</code></td>
+            <td>Backend · <code>.env</code></td>
+            <td>Orígenes autorizados para el navegador, incluido el preflight de escrituras.</td>
+          </tr>
+          <tr>
+            <td><code>DATABASE_URL</code></td>
+            <td>Backend · <code>.env</code></td>
+            <td>Conexión SQLite de Prisma.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        Las escrituras generan un preflight <code>OPTIONS</code> porque son peticiones
+        cross-origin con <code>Content-Type: application/json</code> y <code>x-api-key</code>. El
+        Backend responde <code>204</code> y permite ambas cabeceras.
+      </div>
+    </section>
+
+    <!-- ============================== PAGE 2 ============================== -->
+    <section class="page">
+      <h2>3. Árbol de componentes y función de cada uno</h2>
+      <div class="tree">App
+├── Cabecera
+│   └── ClaveEdicion
+├── Aviso (error de carga, error de acción, éxito)
+├── Biblioteca
+│   ├── VideojuegoForm
+│   ├── FiltrosVideojuegos
+│   └── VideojuegoLista
+│       └── VideojuegoCard
+├── Reseñas
+│   ├── ResenyaForm
+│   └── ResenyaLista
+│       └── ResenyaItem
+└── ConfirmDialog</div>
+
+      <table class="compact">
+        <thead>
+          <tr>
+            <th style="width: 23%">Componente</th>
+            <th>Responsabilidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>App</strong></td><td>Fuente de verdad de las colecciones, estados de carga/error y acciones CRUD. Compone el resto de la interfaz.</td></tr>
+          <tr><td><strong>Cabecera</strong></td><td>Marca, estado de la conexión, URL de la API y edición de la clave.</td></tr>
+          <tr><td><strong>ClaveEdicion</strong></td><td>Formulario controlado para guardar o eliminar la clave de la sesión.</td></tr>
+          <tr><td><strong>Aviso</strong></td><td>Mensaje de error o éxito, con cierre manual y anuncio accesible.</td></tr>
+          <tr><td><strong>VideojuegoForm</strong></td><td>Alta y edición de videojuegos con validación y limpieza tras el éxito.</td></tr>
+          <tr><td><strong>FiltrosVideojuegos</strong></td><td>Búsqueda por nombre, filtro por género y limpieza de filtros.</td></tr>
+          <tr><td><strong>VideojuegoLista</strong></td><td>Estados de carga, error y vacío; recorre la colección con <code>map</code> y clave <code>id</code>.</td></tr>
+          <tr><td><strong>VideojuegoCard</strong></td><td>Presenta un videojuego, su media de reseñas y las acciones Editar/Eliminar.</td></tr>
+          <tr><td><strong>ResenyaForm</strong></td><td>Publicación de reseñas; convierte ids y puntuación de string a número.</td></tr>
+          <tr><td><strong>ResenyaLista</strong></td><td>Estados de carga, error y vacío; <code>map</code> con clave <code>id</code> y resolución de relaciones.</td></tr>
+          <tr><td><strong>ResenyaItem</strong></td><td>Muestra la reseña, el videojuego, el usuario, las estrellas y la acción de borrado.</td></tr>
+          <tr><td><strong>ConfirmDialog</strong></td><td>Confirmación modal de borrado; cierra con Escape o clic en el fondo y limpia el listener.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>4. Estados principales, dónde viven y por qué</h2>
+      <table class="compact">
+        <thead>
+          <tr>
+            <th style="width: 24%">Estado</th>
+            <th style="width: 16%">Ubicación</th>
+            <th>Motivo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>videojuegos</code></td><td>App</td><td>Colección principal; la necesitan el listado, los filtros y el formulario de reseñas.</td></tr>
+          <tr><td><code>usuarios</code></td><td>App</td><td>Alimenta el selector de usuario y la resolución de reseñas.</td></tr>
+          <tr><td><code>resenyas</code></td><td>App</td><td>Se usa en el listado, en las medias de cada videojuego y en el resumen.</td></tr>
+          <tr><td><code>cargando</code></td><td>App</td><td>Distingue la carga inicial de la ausencia real de datos.</td></tr>
+          <tr><td><code>errorCarga</code> / <code>errorAccion</code></td><td>App</td><td>Separan el fallo de una lectura del fallo de una escritura y evitan borrar la interfaz.</td></tr>
+          <tr><td><code>aviso</code></td><td>App</td><td>Comunica el éxito de una operación para que el cambio sea visible.</td></tr>
+          <tr><td><code>clave</code></td><td>App</td><td>Se inicializa desde <code>sessionStorage</code> y se pasa al servicio en cada escritura.</td></tr>
+          <tr><td><code>accionEnCurso</code></td><td>App</td><td>Deshabilita acciones mientras hay una petición y muestra textos de progreso.</td></tr>
+          <tr><td><code>videojuegoEditando</code></td><td>App</td><td>Comparte el modo edición entre la tarjeta y el formulario.</td></tr>
+          <tr><td><code>confirmacion</code></td><td>App</td><td>Guarda el tipo, id y nombre del elemento pendiente de borrar.</td></tr>
+          <tr><td><code>busqueda</code>, <code>genero</code></td><td>App</td><td>Filtros aplicados en el render; se derivan sin duplicar la colección.</td></tr>
+          <tr><td><code>formulario</code></td><td>Formularios</td><td>Estado local de los campos; solo App necesita el resultado final, no cada pulsación.</td></tr>
+        </tbody>
+      </table>
+      <p class="small">
+        Los arrays y objetos se reemplazan siempre con <code>spread</code>, <code>map</code> o
+        <code>filter</code>. No se muta el estado. Así React detecta los cambios y la interfaz se
+        actualiza de forma visible.
+      </p>
+    </section>
+
+    <!-- ============================== PAGE 3 ============================== -->
+    <section class="page">
+      <h2>5. Carga inicial y dependencias del useEffect</h2>
+      <p>
+        La carga inicial se concentra en <code>cargarDatos</code>, una función envuelta en
+        <code>useCallback</code> con dependencias vacías porque solo utiliza funciones importadas
+        del servicio. El <code>useEffect</code> que la invoca tiene como única dependencia
+        <code>cargarDatos</code>: al ser estable, el efecto se ejecuta al montar y no entra en un
+        bucle de peticiones.
+      </p>
+      <p>
+        Las tres peticiones se lanzan con <code>Promise.allSettled</code>. Cada colección se
+        reemplaza únicamente si su promesa se ha resuelto correctamente; si alguna falla, se
+        mantiene lo que ya hubiera y se construye un mensaje con los fallos. Finalmente se pone
+        <code>cargando</code> a <code>false</code>. Esta decisión evita que un fallo parcial deje
+        la pantalla sin datos útiles. En desarrollo, <code>StrictMode</code> ejecuta el efecto dos
+        veces y se ven GET duplicados; es un comportamiento esperado de React 19.
+      </p>
+      <p>
+        El segundo <code>useEffect</code> justificado está en <code>ConfirmDialog</code>: registra
+        un listener de teclado para cerrar con Escape y devuelve la función de limpieza que lo
+        elimina. Sus dependencias son <code>abierto</code>, <code>procesando</code> y
+        <code>onCancelar</code>, porque el listener debe actualizarse si cambia cualquiera de esos
+        valores.
+      </p>
+
+      <h2>6. Acciones de la interfaz y endpoints que invocan</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%">Acción en la interfaz</th>
+            <th style="width: 12%">Método</th>
+            <th style="width: 25%">Ruta</th>
+            <th>¿Protegida?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Cargar videojuegos</td><td>GET</td><td><code>/videojuegos</code></td><td>No</td></tr>
+          <tr><td>Cargar usuarios</td><td>GET</td><td><code>/usuarios</code></td><td>No</td></tr>
+          <tr><td>Cargar reseñas</td><td>GET</td><td><code>/resenyas</code></td><td>No</td></tr>
+          <tr><td>Crear videojuego</td><td>POST</td><td><code>/videojuegos</code></td><td>Sí · <code>x-api-key</code></td></tr>
+          <tr><td>Editar videojuego</td><td>PATCH</td><td><code>/videojuegos/:id</code></td><td>Sí · <code>x-api-key</code></td></tr>
+          <tr><td>Eliminar videojuego</td><td>DELETE</td><td><code>/videojuegos/:id</code></td><td>Sí · <code>x-api-key</code></td></tr>
+          <tr><td>Publicar reseña</td><td>POST</td><td><code>/resenyas</code></td><td>Sí · <code>x-api-key</code></td></tr>
+          <tr><td>Eliminar reseña</td><td>DELETE</td><td><code>/resenyas/:id</code></td><td>Sí · <code>x-api-key</code></td></tr>
+          <tr><td>Guardar u olvidar la clave</td><td>—</td><td><code>sessionStorage</code></td><td>Solo cliente</td></tr>
+        </tbody>
+      </table>
+      <p class="small">
+        El servicio también expone <code>crearUsuario</code> para POST <code>/usuarios</code>, pero
+        la interfaz de esta fase no incluye el alta de usuarios: se limita a consumir los usuarios
+        existentes en el selector de reseñas. El requisito de POST desde la interfaz se cumple con
+        los videojuegos y las reseñas.
+      </p>
+
+      <h2>7. Explicación de un formulario controlado</h2>
+      <p>
+        El formulario <strong>VideojuegoForm</strong> es controlado porque cada campo recibe su
+        valor del estado de React y cada cambio se notifica mediante <code>onChange</code>. El
+        estado local es un objeto <code>{ nombre, genero, plataforma }</code>; el manejador usa el
+        atributo <code>name</code> del campo y actualiza una copia con
+        <code>setFormulario((anterior) =&gt; ({ ...anterior, [name]: value }))</code>. Cuando se
+        envía, se llama a <code>preventDefault()</code>, se aplica <code>trim()</code> y se validan
+        los campos obligatorios antes de invocar a <code>onGuardar</code>.
+      </p>
+      <p>
+        En el formulario de reseñas ocurre algo importante: los elementos <code>select</code> y el
+        campo numérico entregan strings. Antes de enviar se convierten explícitamente con
+        <code>Number()</code> y se comprueba que los ids sean enteros y que la puntuación esté
+        entre 1 y 5. Así se cumple la conversión correcta de tipos exigida. Si la API responde con
+        éxito, el formulario se limpia; si falla, se conserva lo escrito y se muestra un aviso. Cada
+        control tiene un <code>&lt;label&gt;</code> asociado mediante <code>htmlFor</code>.
+      </p>
+      <p>
+        El formulario de edición se monta con <code>key={videojuegoEditando.id}</code>. Es un uso
+        deliberado de la <code>key</code>: al cambiar el videojuego seleccionado, React vuelve a
+        montar el componente y su estado local se inicializa con los valores actuales, sin mezclar
+        restos de una edición anterior.
+      </p>
+
+    </section>
+
+    <!-- ============================== PAGE 4 ============================== -->
+    <section class="page">
+      <h2>8. Gestión de carga y errores</h2>
+      <table class="compact">
+        <thead>
+          <tr>
+            <th style="width: 27%">Situación</th>
+            <th>Qué ve la persona usuaria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Carga inicial</td><td>Indicador «Cargando…», spinner en las listas y estado «Conectando con la API…».</td></tr>
+          <tr><td>Fallo parcial de lecturas</td><td>Se muestran las colecciones que sí llegaron y un aviso que enumera las que fallaron.</td></tr>
+          <tr><td>Fallo total con datos previos</td><td>Los datos permanecen visibles; no se vacía la pantalla.</td></tr>
+          <tr><td>Fallo total sin datos</td><td>Mensaje dentro de la lista y posibilidad de pulsar «Recargar datos».</td></tr>
+          <tr><td>Error 401</td><td>«Clave de edición incorrecta o ausente (401). Revísala y vuelve a intentarlo.»</td></tr>
+          <tr><td>Error 400 / 404 / 409 / 500</td><td>El mensaje devuelto por la API o un texto comprensible para el código recibido.</td></tr>
+          <tr><td>Fallo de red</td><td>«No se pudo contactar con el servidor…». La interfaz y los datos se conservan.</td></tr>
+          <tr><td>Lista vacía / sin coincidencias</td><td>Mensaje específico según si hay filtros activos o la biblioteca está vacía.</td></tr>
+          <tr><td>Operación en curso</td><td>Botones deshabilitados y textos «Guardando…», «Publicando…» o «Eliminando…».</td></tr>
+        </tbody>
+      </table>
+      <p class="small">
+        Los avisos usan <code>role="alert"</code> o <code>aria-live</code> para ser anunciados. La
+        lógica diferencia entre error de carga y error de acción. Un error de una acción nunca
+        reemplaza toda la pantalla ni elimina las colecciones: se muestra un aviso y la interfaz
+        sigue disponible.
+      </p>
+
+      <h2>9. sessionStorage, servicio protegido y límites de seguridad</h2>
+      <p>
+        La clave de edición se pide en la interfaz y se guarda en <code>sessionStorage</code> bajo
+        la clave <code>gameshelf.claveEdicion</code>. No se utiliza <code>localStorage</code> porque
+        no debe persistir entre pestañas ni después de cerrar el navegador. Al pulsar «Olvidar» se
+        elimina. El acceso está protegido con <code>try/catch</code> para que la aplicación siga
+        funcionando en memoria si el navegador bloquea el almacenamiento.
+      </p>
+      <p>
+        Todas las escrituras pasan por <code>services/api.js</code>; allí se añade la cabecera
+        <code>x-api-key</code> y el <code>Content-Type</code>. La clave no está en el código ni en
+        ninguna variable <code>VITE_*</code>. El Backend la compara con su variable
+        <code>API_KEY</code> usando <code>crypto.timingSafeEqual</code>. Si no coincide, responde
+        <code>401</code> con un JSON de error.
+      </p>
+      <div class="warning">
+        <strong>Límites:</strong> este esquema es una protección de práctica, no autenticación de
+        producción. Cualquier persona con acceso al navegador puede leer <code>sessionStorage</code>
+        o inspeccionar las peticiones. CORS restringe orígenes, pero no autentica clientes ni
+        protege frente a peticiones directas. En un sistema real harían falta HTTPS, usuarios y
+        sesiones seguras, cookies <code>HttpOnly</code>, roles, rate limiting y rotación de claves.
+      </div>
+
+      <h3>Comprobaciones realizadas</h3>
+      <ul>
+        <li>Preflight <code>OPTIONS</code>: origen permitido → <code>204</code>; origen no permitido → <code>403</code>.</li>
+        <li>Escritura sin clave o con clave incorrecta → <code>401</code> con JSON de error y aviso en la interfaz.</li>
+        <li>Escritura con la clave correcta → <code>201</code>/<code>200</code> y actualización visible del estado sin recargar la página.</li>
+        <li>Fallo de red simulado → aviso comprensible y datos existentes conservados en pantalla.</li>
+      </ul>
+    </section>
+
+    <!-- ============================== PAGE 5 ============================== -->
+    <section class="page">
+      <h2>10. Problema técnico encontrado y cómo se resolvió</h2>
+      <p>
+        El problema principal apareció al conectar las escrituras: el navegador mostraba un error
+        de CORS y el POST no llegaba a ejecutarse. La causa era que el preflight
+        <code>OPTIONS</code> no estaba autorizando las cabeceras que enviaba el Frontend
+        (<code>Content-Type</code> y <code>x-api-key</code>). Se revisó el panel Network, se
+        identificó la petición preflight y se corrigió la configuración del Backend con
+        <code>methods</code>, <code>allowedHeaders</code> y <code>optionsSuccessStatus: 204</code>.
+        También se centralizó el envío de cabeceras en <code>api.js</code> para no repetirlas.
+      </p>
+      <p>
+        La comprobación final se hizo desde la interfaz real. En la captura izquierda se observa un
+        <strong>POST protegido con 201 Created</strong>, la URL y la cabecera <code>x-api-key</code>
+        (valor enmascarado). En la derecha se observa un <strong>POST con 401 Unauthorized</strong>
+        al usar una clave incorrecta, con la misma cabecera. Esto demuestra que el preflight, el
+        envío de la clave y el tratamiento del error funcionan. La respuesta JSON completa del 401
+        se muestra a continuación.
+      </p>
+
+      <div class="figures">
+        <figure>
+          <img src="capturas/09-network-post-201.png" alt="Network con POST protegido 201 Created y clave enmascarada" />
+          <figcaption>
+            <strong>09.</strong> Network · POST <code>/videojuegos</code> → 201 Created.
+            <code>x-api-key</code> visible y enmascarada.
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="capturas/10-network-error-401.png" alt="Network con POST 401 Unauthorized y clave enmascarada" />
+          <figcaption>
+            <strong>10.</strong> Network · POST con clave incorrecta → 401 Unauthorized.
+            <code>x-api-key</code> enmascarada.
+          </figcaption>
+        </figure>
+      </div>
+      <figure class="figure-wide">
+        <img src="capturas/11-network-401-response.png" alt="Respuesta JSON del error 401 con mensaje de clave no válida" />
+        <figcaption>
+          <strong>11.</strong> Respuesta JSON del POST rechazado: el Backend devuelve
+          <code>401</code> y el mensaje «Clave de edición no válida o ausente.».
+        </figcaption>
+      </figure>
+      <p class="small">
+        Las capturas completas y el resto de evidencias están en
+        <code>docs/capturas/</code> (01–11).
+      </p>
+    </section>
+
+    <!-- ============================== PAGE 6 ============================== -->
+    <section class="page">
+      <h2>11. Qué queda preparado para el Bloque 3</h2>
+      <p>
+        El proyecto queda con una base estable para continuar: Backend real con CORS y protección
+        de escrituras, capa de servicios aislada, componentes reutilizables, estado centralizado,
+        formularios controlados, filtros y manejo de errores. También se conservan las capturas,
+        la memoria y el contexto técnico en <code>docs/AGENT.md</code>.
+      </p>
+      <ul>
+        <li><strong>Ampliar el dominio:</strong> alta y edición de usuarios desde la interfaz, más campos de videojuego y reseñas con edición.</li>
+        <li><strong>Mejorar la API:</strong> paginación, búsqueda en servidor, filtros por query string y respuestas con más metadatos.</li>
+        <li><strong>Frontend:</strong> rutas con React Router, estados de URL, cancelación de peticiones con <code>AbortController</code> y tests de componentes.</li>
+        <li><strong>Seguridad:</strong> sustituir la clave compartida por autenticación real y revisar las dependencias del Backend.</li>
+        <li><strong>Calidad:</strong> mantener <code>lint</code>, <code>build</code> y pruebas E2E en cada cambio.</li>
+      </ul>
+
+      <h3>Trazabilidad de requisitos R1–R22</h3>
+      <div class="req-grid">
+        <table class="req-table">
+          <tbody>
+            <tr><td>R1</td><td>React + Vite con puerto 5173 fijo.</td></tr>
+            <tr><td>R2</td><td>API real y CORS con preflight 204.</td></tr>
+            <tr><td>R3</td><td><code>VITE_API_URL</code> centralizada.</td></tr>
+            <tr><td>R4</td><td>Componentes + <code>services/api.js</code>.</td></tr>
+            <tr><td>R5</td><td>11 componentes propios con props.</td></tr>
+            <tr><td>R6</td><td><code>useState</code> con actualizaciones inmutables.</td></tr>
+            <tr><td>R7</td><td><code>useEffect</code> de carga y de Escape.</td></tr>
+            <tr><td>R8</td><td><code>map</code> con <code>key={id}</code>.</td></tr>
+            <tr><td>R9</td><td>Carga, error y vacío condicionales.</td></tr>
+            <tr><td>R10</td><td>Formularios controlados y <code>Number()</code>.</td></tr>
+            <tr><td>R11</td><td><code>onSubmit</code>, <code>onChange</code>, <code>onClick</code>.</td></tr>
+          </tbody>
+        </table>
+        <table class="req-table">
+          <tbody>
+            <tr><td>R12</td><td>GET de las tres colecciones.</td></tr>
+            <tr><td>R13</td><td>POST de videojuego y reseña.</td></tr>
+            <tr><td>R14</td><td>PATCH de videojuego.</td></tr>
+            <tr><td>R15</td><td>DELETE de videojuego y reseña.</td></tr>
+            <tr><td>R16</td><td>Actualización visible con estado inmutable.</td></tr>
+            <tr><td>R17</td><td>Errores sin perder la interfaz.</td></tr>
+            <tr><td>R18</td><td>Cabecera <code>x-api-key</code>.</td></tr>
+            <tr><td>R19</td><td><code>sessionStorage</code> para la clave.</td></tr>
+            <tr><td>R20</td><td>Sin secretos reales en el Frontend.</td></tr>
+            <tr><td>R21</td><td>CSS propio y legible.</td></tr>
+            <tr><td>R22</td><td><code>&lt;label&gt;</code> y HTML semántico.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Evidencias incluidas</h3>
+      <ul class="evidence-list">
+        <li><code>01-inicio.png</code> — interfaz inicial.</li>
+        <li><code>02-error-401.png</code> — error de clave.</li>
+        <li><code>03-post-201.png</code> — POST de videojuego.</li>
+        <li><code>04-patch-200.png</code> — PATCH de videojuego.</li>
+        <li><code>05-confirmar-delete.png</code> — confirmación.</li>
+        <li><code>06-delete-200.png</code> — borrado visible.</li>
+        <li><code>07-resena-post.png</code> — reseña publicada.</li>
+        <li><code>08-error-red.png</code> — fallo de red.</li>
+        <li><code>09-network-post-201.png</code> — Network 201.</li>
+        <li><code>10-network-error-401.png</code> — Network 401.</li>
+        <li><code>11-network-401-response.png</code> — JSON del 401.</li>
+      </ul>
+
+      <div class="ai-line">
+        <strong>Uso de IA:</strong> apoyo en revisión de código, depuración de CORS, redacción de la
+        documentación y preparación de la defensa; todo el código se ha revisado y se explica en
+        esta memoria.
+      </div>
+
+      <div class="footer-sign">
+        <span>GameShelf · Proyecto incremental · Fase 2</span>
+        <span>Frontend React + Vite · Backend Express + Prisma + SQLite</span>
+      </div>
+    </section>
+  </body>
+</html>
