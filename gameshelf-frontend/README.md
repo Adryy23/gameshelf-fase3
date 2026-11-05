@@ -97,7 +97,8 @@ La clave se guarda en `sessionStorage` con la clave `gameshelf.claveEdicion`.
 ```text
 gameshelf-frontend/
 ├── docs/
-│   └── capturas/                  # Evidencias 01–11
+│   ├── capturas/                  # Evidencias 01–11
+│   └── memoria.pdf                # Memoria de la Fase 2
 ├── public/
 │   └── favicon.svg
 ├── src/
