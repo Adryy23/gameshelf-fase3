@@ -491,11 +491,11 @@ Ambos pasan sin errores ni warnings.
 - `.gitignore` raíz y repositorio Git con commits por puntos de control.
 - Script de entrega preparado para excluir dependencias, entornos y material obsoleto.
 
-### Pendiente antes de entregar
+### Entrega
 
-1. Completar el nombre del autor en la portada de la memoria y en los README.
-2. Renombrar el zip final al formato `Apellido1_Apellido2_Nombre_Fase2.zip`.
-3. Opcional: revisar las vulnerabilidades de `npm audit` del Backend.
+- Autor: **Adrián Botonero**.
+- Zip final: `Botonero_Adrian_Fase2.zip`.
+- Opcional: revisar las vulnerabilidades de `npm audit` del Backend.
 
 ### Estructura de la memoria exigida
 
@@ -521,7 +521,7 @@ Ambos pasan sin errores ni warnings.
 - **`gameshelf-api/server.js`** es un servidor mínimo antiguo. El punto de entrada real es `index.js` (`npm start`).
 - **`gameshelf-api/backend/`** es una prueba antigua con Prisma 7, no se usa. Excluir de la entrega.
 - **No hay tests automatizados en `package.json`.** Las pruebas se hicieron con scripts externos de Playwright y Node; no es obligatorio incluirlos.
-- **El nombre del autor no se conoce.** Los documentos deben usar un placeholder o el usuario debe completarlo antes de entregar.
+- **Autoría:** Adrián Botonero.
 - **Clave local:** no debe copiarse a README, memoria, capturas ni `.env.example`. Consultar `gameshelf-api/.env` solo en local.
 
 ---

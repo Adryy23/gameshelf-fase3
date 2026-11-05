@@ -3,7 +3,7 @@
 Aplicación web de biblioteca de videojuegos y reseñas construida con **React + Vite** que consume la API real de la Fase 1 (**Express + Prisma + SQLite**).
 
 > Proyecto incremental de curso · Fase 2 (Bloque 2: Frontend).
-> Autor/a: _[completar nombre y apellidos]_.
+> Autor: **Adrián Botonero**.
 
 ---
 

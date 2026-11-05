@@ -2,6 +2,8 @@
 
 Repositorio de trabajo de la **Fase 2 (Frontend React + Vite)** del proyecto GameShelf, manteniendo el Backend real de la Fase 1.
 
+**Autor:** Adrián Botonero.
+
 ```text
 gameshelf-api/       Backend Express + Prisma + SQLite (Fase 1 actualizado)
 gameshelf-frontend/  Frontend React + Vite (Fase 2)
@@ -85,10 +87,10 @@ El zip debe excluir:
 - `.git/`
 - `gameshelf-api/backend/` (prueba antigua no utilizada)
 
-Formato recomendado del archivo:
+Archivo de entrega:
 
 ```text
-Apellido1_Apellido2_Nombre_Fase2.zip
+Botonero_Adrian_Fase2.zip
 ```
 
 ---
