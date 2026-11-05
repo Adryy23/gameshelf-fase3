@@ -1,0 +1,31 @@
+# Dependencias y artefactos de build
+node_modules/
+dist/
+dist-ssr/
+generated/
+target/
+*.log
+
+# Variables de entorno: solo se entrega la plantilla
+.env
+.env.*
+!.env.example
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Repositorio y archivos de entrega
+.git/
+*.zip
+
+# Material obsoleto que no forma parte del proyecto
+gameshelf-api/backend/
+
+# Posibles archivos temporales de SQLite
+*.db-journal
+*.db-wal
+*.db-shm
