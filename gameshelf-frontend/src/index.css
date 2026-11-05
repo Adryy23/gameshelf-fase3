@@ -1,0 +1,100 @@
+:root {
+  --fondo: #070c17;
+  --fondo-degradado: #0d1528;
+  --panel: #101a2e;
+  --panel-suave: #0b1324;
+  --borde: #22304b;
+  --borde-fuerte: #334566;
+  --texto: #eef4ff;
+  --texto-suave: #9aaac6;
+  --acento: #b7f34a;
+  --acento-oscuro: #8fc52d;
+  --azul: #5b8cff;
+  --peligro: #ff5d6c;
+
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--texto);
+  background-color: var(--fondo);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% -10%, rgba(91, 140, 255, 0.2), transparent 35%),
+    radial-gradient(circle at 88% 0%, rgba(183, 243, 74, 0.09), transparent 30%),
+    var(--fondo);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  font-family: ui-monospace, Consolas, 'Courier New', monospace;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
