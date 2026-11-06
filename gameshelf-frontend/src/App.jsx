@@ -263,9 +263,9 @@ function App() {
   const mediaGeneral =
     resenyas.length > 0
       ? (
-          resenyas.reduce((total, resenya) => total + resenya.puntuacion, 0) /
-          resenyas.length
-        ).toFixed(1)
+        resenyas.reduce((total, resenya) => total + resenya.puntuacion, 0) /
+        resenyas.length
+      ).toFixed(1)
       : '—'
 
   const hayFiltros = Boolean(terminoBusqueda || genero)

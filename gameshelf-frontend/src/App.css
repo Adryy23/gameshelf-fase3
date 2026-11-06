@@ -85,7 +85,7 @@ h1 {
   font-size: 0.82rem;
 }
 
-.estado-api > span:nth-child(2) {
+.estado-api>span:nth-child(2) {
   color: var(--texto);
 }
 
@@ -353,7 +353,7 @@ textarea {
   margin-top: 0.2rem;
 }
 
-.formulario > .ayuda {
+.formulario>.ayuda {
   margin-top: 0.75rem;
 }
 
@@ -711,6 +711,7 @@ textarea {
 /* Adaptación básica                                                          */
 /* -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
+
   .biblioteca-grid,
   .resenyas-grid {
     grid-template-columns: 1fr;
