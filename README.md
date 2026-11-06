@@ -46,7 +46,6 @@ Introducir en la interfaz la misma clave configurada en `API_KEY` para habilitar
 
 - [README detallado del Frontend](gameshelf-frontend/README.md)
 - [Memoria PDF](gameshelf-frontend/docs/memoria.pdf)
-- `gameshelf-frontend/docs/capturas/` — evidencias de interfaz y Network.
 
 ---
 
@@ -68,7 +67,7 @@ Introducir en la interfaz la misma clave configurada en `API_KEY` para habilitar
 - Cobertura de R1–R22 documentada en el README del Frontend.
 - `npm run lint` y `npm run build` correctos.
 - Pruebas de Backend y E2E realizadas durante el desarrollo.
-- Capturas 01–11 en `gameshelf-frontend/docs/capturas/`.
+- Evidencias de interfaz y Network revisadas durante el desarrollo, no incluidas en el zip.
 
 ---
 
@@ -83,12 +82,13 @@ El zip debe excluir:
 - `target/`
 - `.git/`
 - `gameshelf-api/backend/` (prueba antigua no utilizada)
+- `gameshelf-frontend/docs/capturas/` (evidencias locales)
 
 Archivos de entrega:
 
 ```text
-Botonero_Adrian_Fase2.zip
-Botonero_Adrian_Fase2.pdf
+PDAUF-BotoneroAdrian_Fase2.zip
+memoria.pdf
 ```
 
 El PDF de la memoria se entrega junto al zip, en la misma carpeta. Dentro del
@@ -100,5 +100,4 @@ zip también se incluye una copia en `gameshelf-frontend/docs/memoria.pdf`.
 
 - No se incluyen claves reales en el repositorio ni en variables `VITE_*`.
 - La clave de edición vive únicamente en el `.env` del Backend y en la sesión del navegador.
-- Las capturas de Network tienen la clave enmascarada.
 - `x-api-key` es una protección de práctica, no un sistema de autenticación de producción.

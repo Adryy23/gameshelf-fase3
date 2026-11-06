@@ -97,7 +97,6 @@ La clave se guarda en `sessionStorage` con la clave `gameshelf.claveEdicion`.
 ```text
 gameshelf-frontend/
 ├── docs/
-│   ├── capturas/                  # Evidencias 01–11
 │   └── memoria.pdf                # Memoria de la Fase 2
 ├── public/
 │   └── favicon.svg
@@ -310,37 +309,21 @@ Comprobado:
 
 ## 12. Evidencias
 
-Carpeta: `docs/capturas/`.
-
-| Captura | Contenido |
-|---|---|
-| `01-inicio.png` | Interfaz inicial con datos reales |
-| `02-error-401.png` | Error 401 por clave incorrecta |
-| `03-post-201.png` | POST correcto de videojuego |
-| `04-patch-200.png` | PATCH correcto |
-| `05-confirmar-delete.png` | Confirmación de borrado |
-| `06-delete-200.png` | Borrado y actualización visible |
-| `07-resena-post.png` | Reseña publicada |
-| `08-error-red.png` | Error de red sin perder la interfaz |
-| `09-network-post-201.png` | Network del POST protegido (201) |
-| `10-network-error-401.png` | Network del error 401 |
-| `11-network-401-response.png` | Respuesta JSON del 401 |
-
-En las capturas de Network la clave aparece enmascarada.
+Las evidencias de interfaz y Network se conservan en el repositorio local, pero
+no se incluyen en el zip de entrega.
 
 ### Documentación de la entrega
 
 - `docs/memoria.pdf` — memoria de la Fase 2 (6 páginas, formato de la plantilla del IES Julio Verne).
-- `docs/capturas/` — evidencias 01–11.
 
 La memoria también se entrega en PDF junto al zip, en la carpeta de entrega.
-No se incluye la fuente HTML ni el guion de defensa oral.
+No se incluyen la fuente HTML, el guion de defensa oral ni la carpeta de capturas.
 
 ---
 
 ## 13. Notas y limitaciones
 
-- No se entregan `node_modules`, `dist` ni archivos `.env`.
+- No se entregan `node_modules`, `dist`, archivos `.env` ni la carpeta `docs/capturas/`.
 - La carpeta `gameshelf-api/backend/` es una prueba antigua con Prisma 7 y **no forma parte del proyecto**.
 - El Backend sigue teniendo vulnerabilidades de dependencias detectadas por `npm audit`; no afectan al funcionamiento de esta práctica.
 - En desarrollo pueden aparecer peticiones GET duplicadas por `React.StrictMode`.
