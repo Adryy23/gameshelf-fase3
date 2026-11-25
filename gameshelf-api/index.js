@@ -20,7 +20,9 @@ if (!process.env.DATABASE_URL) {
 // En producción solo se permite el dominio público del Frontend. En local se
 // añaden las direcciones habituales de Vite para no tener que configurarlas.
 const origenesLocales = ["http://localhost:5173", "http://127.0.0.1:5173"];
-const origenesConfigurados = (process.env.FRONTEND_URL || process.env.CORS_ORIGIN || "")
+const origenConfigurado =
+    process.env.FRONTEND_URL || (!esProduccion ? process.env.CORS_ORIGIN : "") || "";
+const origenesConfigurados = origenConfigurado
     .split(",")
     .map((origen) => origen.trim().replace(/\/+$/, ""))
     .filter(Boolean);
