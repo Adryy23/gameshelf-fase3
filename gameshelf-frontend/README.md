@@ -334,3 +334,27 @@ No se incluyen la fuente HTML, el guion de defensa oral ni la carpeta de captura
 ## 14. Uso de IA
 
 Se ha utilizado IA como apoyo para revisar código, depurar CORS y redactar documentación. Todo el código entregado se ha revisado y se explica en la memoria y en la defensa oral.
+
+---
+
+## 15. Despliegue en Render
+
+El Frontend se publica como **Static Site**:
+
+| Ajuste | Valor |
+|---|---|
+| Root Directory | `gameshelf-frontend` |
+| Build Command | `npm install && npm run build` |
+| Publish Directory | `dist` |
+
+La variable `VITE_API_URL` debe apuntar a la URL pública del Backend:
+
+```env
+VITE_API_URL=https://<backend>.onrender.com
+```
+
+Vite incrusta esa variable en el build. Si cambia la URL del Backend hay que
+volver a desplegar el Frontend; recargar la página no es suficiente.
+
+La guía completa de GitHub y Render está en
+[`../docs/DESPLIEGUE_FASE3.md`](../docs/DESPLIEGUE_FASE3.md).

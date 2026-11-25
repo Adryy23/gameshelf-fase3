@@ -1,103 +1,271 @@
-# GameShelf — Proyecto incremental Fase 2
+# GameShelf — Proyecto incremental Fase 3
 
-Repositorio de trabajo de la **Fase 2 (Frontend React + Vite)** del proyecto GameShelf, manteniendo el Backend real de la Fase 1.
+Aplicación web de biblioteca de videojuegos y reseñas. La Fase 2 aporta el
+Frontend en **React + Vite** y la Fase 3 prepara el proyecto para **GitHub y
+Render**.
 
 **Autor:** Adrián Botonero.
+**Asignatura:** Programación de Aplicaciones utilizando Frameworks (PDAUF).
+**Fase:** Bloque 3 — despliegue con Git + GitHub + Render.
 
 ```text
-gameshelf-api/       Backend Express + Prisma + SQLite (Fase 1 actualizado)
-gameshelf-frontend/  Frontend React + Vite (Fase 2)
+gameshelf-api/       Backend Express + Prisma + SQLite
+gameshelf-frontend/  Frontend React + Vite
 ```
+
+La aplicación no usa mocks: el Frontend consume la API real del Backend.
 
 ---
 
-## Puesta en marcha rápida
+## 1. Puesta en marcha local
 
-### 1. Backend
+### Backend
 
 ```powershell
 cd gameshelf-api
+Copy-Item .env.example .env
 npm install
-npx prisma generate
 npx prisma migrate deploy
+npm run db:seed
 npm start
 ```
 
-API: `http://localhost:3000`.
+La API queda en `http://localhost:3000`.
+La ruta de salud es `http://localhost:3000/health`.
 
-Crear `.env` a partir de `.env.example` y configurar `API_KEY`. El archivo `.env` no se entrega.
-
-### 2. Frontend
+### Frontend
 
 ```powershell
 cd gameshelf-frontend
-npm install
 Copy-Item .env.example .env
+npm install
 npm run dev
 ```
 
-Aplicación: `http://localhost:5173`.
+La aplicación queda en `http://localhost:5173`.
 
-Introducir en la interfaz la misma clave configurada en `API_KEY` para habilitar las escrituras.
-
----
-
-## Documentación
-
-- [README detallado del Frontend](gameshelf-frontend/README.md)
-- [Memoria PDF](gameshelf-frontend/docs/memoria.pdf)
+En la interfaz hay que introducir la misma clave configurada en `API_KEY`
+para poder crear, editar o borrar datos.
 
 ---
 
-## Funcionalidad principal
+## 2. Variables de entorno
 
-- GET real de videojuegos, usuarios y reseñas.
-- POST, PATCH y DELETE de videojuegos.
-- POST y DELETE de reseñas.
-- Filtros por nombre y género.
-- Formularios controlados con validación y conversión de tipos.
-- Carga, errores HTTP, errores de red y estados vacíos.
-- Protección de escrituras con `x-api-key`.
-- Clave temporal en `sessionStorage`.
+Los archivos `.env` reales no se suben al repositorio. Solo se entregan los
+`.env.example`.
+
+### Backend
+
+| Variable | Función | Dónde se configura |
+|---|---|---|
+| `NODE_ENV` | `development` en local y `production` en Render | `.env` local / Render |
+| `DATABASE_URL` | Ruta de SQLite: `file:./dev.db` | `.env` local / Render |
+| `PORT` | Puerto del servidor; en local 3000 y Render lo asigna | `.env` local / Render |
+| `FRONTEND_URL` | URL del Frontend permitida por CORS, sin barra final | `.env` local / Render |
+| `API_KEY` | Clave para las escrituras (`x-api-key`) | `.env` local / Render |
+
+### Frontend
+
+| Variable | Función | Dónde se configura |
+|---|---|---|
+| `VITE_API_URL` | URL pública del Backend, sin barra final | `.env` local / Render |
+
+> `VITE_API_URL` se incrusta en el build de Vite. Si cambia, hay que volver a
+> construir y desplegar el Frontend.
 
 ---
 
-## Requisitos y pruebas
+## 3. Preparación para producción
 
-- Cobertura de R1–R22 documentada en el README del Frontend.
-- `npm run lint` y `npm run build` correctos.
-- Pruebas de Backend y E2E realizadas durante el desarrollo.
-- Evidencias de interfaz y Network revisadas durante el desarrollo, no incluidas en el zip.
+### Backend
+
+- Escucha en `process.env.PORT` y en `0.0.0.0`, como necesita Render.
+- En producción solo acepta como origen CORS la URL indicada en `FRONTEND_URL`.
+- En local añade automáticamente `http://localhost:5173` y
+  `http://127.0.0.1:5173`.
+- `npm run start:prod` ejecuta, en este orden:
+  1. `prisma migrate deploy` — crea o actualiza la base de datos.
+  2. `node prisma/seed.js` — aplica la semilla de forma repetible.
+  3. `node index.js` — arranca la API.
+- `GET /health` comprueba que el servidor y la base de datos responden.
+- El manejador de errores devuelve mensajes genéricos y no envía trazas al
+  cliente. El detalle queda en los logs del servidor.
+- Las peticiones se registran en los logs sin cabeceras ni cuerpos, para no
+  mostrar la clave.
+
+### Frontend
+
+- Se construye con `npm run build` y se publica la carpeta `dist`.
+- La URL del Backend se toma de `VITE_API_URL`.
+- No hay secretos en variables `VITE_*`.
 
 ---
 
-## Entrega
+## 4. Despliegue en Render
 
-El zip debe excluir:
+> Esta sección deja la configuración preparada. Los servicios deben crearse
+> con la cuenta de Render del autor y las URLs deben completarse después.
 
-- `node_modules/`
-- `dist/`
-- `.env`
-- `generated/`
-- `target/`
-- `.git/`
-- `gameshelf-api/backend/` (prueba antigua no utilizada)
-- `gameshelf-frontend/docs/capturas/` (evidencias locales)
+### 4.1. Backend como Web Service
 
-Archivos de entrega:
+| Ajuste | Valor |
+|---|---|
+| Tipo | Web Service |
+| Runtime | Node |
+| Root Directory | `gameshelf-api` |
+| Build Command | `npm install` |
+| Start Command | `npm run start:prod` |
+| Health Check Path | `/health` |
+| Plan | Free |
+
+Variables de entorno del Backend:
 
 ```text
-PDAUF-BotoneroAdrian_Fase2.zip
-memoria.pdf
+NODE_VERSION=22
+NODE_ENV=production
+DATABASE_URL=file:./dev.db
+API_KEY=<clave-segura-de-produccion>
+FRONTEND_URL=https://<frontend>.onrender.com
 ```
 
-El PDF de la memoria se entrega junto al zip, en la misma carpeta. Dentro del
-zip también se incluye una copia en `gameshelf-frontend/docs/memoria.pdf`.
+`API_KEY` debe ser distinta de la clave usada en local.
+
+### 4.2. Frontend como Static Site
+
+| Ajuste | Valor |
+|---|---|
+| Tipo | Static Site |
+| Root Directory | `gameshelf-frontend` |
+| Build Command | `npm install && npm run build` |
+| Publish Directory | `dist` |
+| Plan | Free |
+
+Variable de entorno del Frontend:
+
+```text
+VITE_API_URL=https://<backend>.onrender.com
+```
+
+### 4.3. Orden de despliegue
+
+1. Crear el Backend y comprobar que `/health` responde.
+2. Crear el Frontend con `VITE_API_URL` apuntando al Backend.
+3. Copiar la URL pública del Frontend en `FRONTEND_URL` del Backend y
+   redesplegar el Backend.
+4. Probar el CRUD completo desde la URL pública del Frontend.
+
+El Backend va primero porque el Frontend necesita su URL para construir. El
+Frontend va después porque el Backend necesita su URL para limitar CORS.
 
 ---
 
-## Seguridad
+## 5. Base de datos y semilla
 
-- No se incluyen claves reales en el repositorio ni en variables `VITE_*`.
-- La clave de edición vive únicamente en el `.env` del Backend y en la sesión del navegador.
-- `x-api-key` es una protección de práctica, no un sistema de autenticación de producción.
+La base de datos es SQLite (`gameshelf-api/prisma/dev.db`). No se versiona:
+se crea al arrancar con las migraciones y se rellena con `prisma/seed.js`.
+
+La semilla es repetible: usa `upsert` para usuarios y comprueba si ya existen
+los videojuegos y las reseñas antes de crearlos. Se puede ejecutar varias veces
+sin duplicar datos.
+
+### Limitación de SQLite en Render gratuito
+
+En el plan gratuito de Render el disco es efímero. Si el servicio se reinicia
+o se vuelve a desplegar, el archivo `dev.db` puede perderse y la base de datos
+vuelve a crearse con la semilla. Por eso SQLite sirve para esta práctica, pero
+no es una persistencia de producción fiable.
+
+Alternativa conceptual: usar PostgreSQL (Render Postgres, Neon o Supabase),
+cambiar el `provider` de Prisma a `postgresql`, configurar `DATABASE_URL` con
+la cadena de conexión y crear migraciones equivalentes. No se implementa en
+esta fase para mantener el proyecto sencillo.
+
+---
+
+## 6. Git, GitHub y despliegue automático
+
+- El repositorio Git está en la raíz del proyecto.
+- La rama principal es `main`.
+- `.gitignore` excluye `node_modules`, `dist`, `.env`, bases de datos,
+  `generated`, `target` y archivos `.zip`.
+- `gameshelf-api/prisma/dev.db` no se versiona.
+- Hay más de 8 commits con hitos comprensibles.
+
+Para publicar en GitHub:
+
+```powershell
+git remote add origin https://github.com/<usuario>/<repositorio>.git
+git push -u origin main
+```
+
+Render puede conectarse al repositorio y desplegar automáticamente cada push a
+`main`. Para comprobar el autodespliegue: hacer un cambio pequeño, commit,
+push y revisar **Events** y **Logs** del servicio. Para volver atrás, usar la
+opción de rollback o redesplegar un commit anterior desde el panel de Render.
+
+---
+
+## 7. Logs e incidencia documentada
+
+El Backend registra cada petición con este formato:
+
+```text
+POST /videojuegos -> 401 (33 ms)
+```
+
+Incidencia reproducida en local: al enviar una escritura con una clave
+distinta de `API_KEY`, la API respondió `401`. El log permitió ver que la
+petición llegaba correctamente y que el fallo estaba en la autenticación, no
+en la ruta. La solución fue introducir en el Frontend la misma clave del
+Backend.
+
+El detalle está en [`docs/INCIDENCIA_FASE3.md`](docs/INCIDENCIA_FASE3.md).
+
+---
+
+## 8. Seguridad
+
+- No se versionan `.env`, bases de datos ni `node_modules`.
+- La clave de producción es distinta de la de desarrollo y no aparece en el
+  repositorio, la memoria ni las capturas.
+- `VITE_*` solo contiene la URL pública del Backend.
+- CORS queda limitado al origen configurado en `FRONTEND_URL`.
+- `x-powered-by` está desactivado.
+- El cuerpo JSON tiene un límite de tamaño.
+- Los errores internos no devuelven trazas al cliente.
+- `x-api-key` es una protección didáctica, no un sistema de autenticación de
+  producción.
+
+---
+
+## 9. Enlaces de entrega
+
+> Completar después de crear el repositorio y los servicios en Render.
+
+| Recurso | URL |
+|---|---|
+| Repositorio GitHub | `https://github.com/<usuario>/<repositorio>` |
+| Frontend público | `https://<frontend>.onrender.com` |
+| Backend público | `https://<backend>.onrender.com` |
+| Salud del Backend | `https://<backend>.onrender.com/health` |
+
+La guía detallada está en
+[`docs/DESPLIEGUE_FASE3.md`](docs/DESPLIEGUE_FASE3.md).
+
+---
+
+## 10. Documentación
+
+- [README detallado del Frontend](gameshelf-frontend/README.md)
+- [Guía de despliegue](docs/DESPLIEGUE_FASE3.md)
+- [Incidencia de logs](docs/INCIDENCIA_FASE3.md)
+- [Borrador de memoria Fase 3](docs/MEMORIA_FASE3.md)
+- [Memoria PDF de la Fase 2](gameshelf-frontend/docs/memoria.pdf)
+
+---
+
+## 11. Qué queda preparado para el Bloque 4
+
+La aplicación conserva la misma estructura y el mismo CRUD. En el Bloque 4 se
+mejorará la interfaz con Bootstrap 5, manteniendo el Backend y el despliegue
+preparados en este bloque.
