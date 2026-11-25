@@ -1,4 +1,5 @@
-// GameShelf API - Fase 1 ampliada para conectar con el Frontend de la Fase 2.
+// GameShelf API - Fase 1 ampliada para el Frontend de la Fase 2 y preparada
+// para desplegarse en Render (Fase 3).
 // Express + Prisma + SQLite.
 require("dotenv").config();
 
@@ -9,16 +10,52 @@ const { PrismaClient } = require("@prisma/client");
 const app = express();
 const prisma = new PrismaClient();
 const PORT = Number(process.env.PORT) || 3000;
+const esProduccion = process.env.NODE_ENV === "production";
 
-// El Frontend corre en http://localhost:5173. Se permite también 127.0.0.1
-// por si se abre desde esa dirección.
-const origenesPermitidos = (process.env.CORS_ORIGIN || "http://localhost:5173")
+if (!process.env.DATABASE_URL) {
+    console.error("ERROR: DATABASE_URL no está configurada.");
+    process.exit(1);
+}
+
+// En producción solo se permite el dominio público del Frontend. En local se
+// añaden las direcciones habituales de Vite para no tener que configurarlas.
+const origenesLocales = ["http://localhost:5173", "http://127.0.0.1:5173"];
+const origenesConfigurados = (process.env.FRONTEND_URL || process.env.CORS_ORIGIN || "")
     .split(",")
-    .map((origen) => origen.trim())
+    .map((origen) => origen.trim().replace(/\/+$/, ""))
     .filter(Boolean);
+const origenesPermitidos = esProduccion
+    ? origenesConfigurados
+    : [...new Set([...origenesLocales, ...origenesConfigurados])];
+
+if (esProduccion && origenesPermitidos.length === 0) {
+    console.error(
+        "AVISO: FRONTEND_URL no está configurada. CORS no permitirá ningún origen hasta configurarla."
+    );
+}
+
+if (esProduccion && !process.env.API_KEY) {
+    console.error("ERROR: API_KEY no está configurada en producción.");
+    process.exit(1);
+}
 
 app.disable("x-powered-by");
-app.use(express.json());
+
+// Log sencillo de peticiones para poder diagnosticar incidencias en Render.
+// No se muestran cabeceras ni cuerpos, así que la clave no aparece en el log.
+app.use((req, res, next) => {
+    const inicio = Date.now();
+
+    res.on("finish", () => {
+        const duracion = Date.now() - inicio;
+        console.log(`${req.method} ${req.originalUrl} -> ${res.statusCode} (${duracion} ms)`);
+    });
+
+    next();
+});
+
+app.use(express.json({ limit: "100kb" }));
+
 app.use(
     cors({
         origin: origenesPermitidos,
@@ -138,6 +175,7 @@ app.get("/", (req, res) => {
     res.json({
         mensaje: "Bienvenido a GameShelf API",
         endpoints: [
+            "GET /health",
             "GET /videojuegos",
             "GET /usuarios",
             "GET /resenyas",
@@ -148,6 +186,26 @@ app.get("/", (req, res) => {
             "DELETE /resenyas/:id (protegido)"
         ]
     });
+});
+
+// Ruta de salud para Render y para comprobar que la base de datos responde.
+app.get("/health", async (req, res) => {
+    try {
+        await prisma.$queryRaw`SELECT 1`;
+
+        return res.json({
+            status: "ok",
+            servicio: "gameshelf-api",
+            entorno: process.env.NODE_ENV || "development"
+        });
+    } catch (error) {
+        console.error("Healthcheck fallido:", error.message);
+
+        return res.status(503).json({
+            status: "error",
+            servicio: "gameshelf-api"
+        });
+    }
 });
 
 app.get("/videojuegos", async (req, res) => {
@@ -369,13 +427,15 @@ app.use((error, req, res, next) => {
         return res.status(400).json({ error: "El cuerpo JSON no es válido." });
     }
 
+    // El detalle queda en los logs del servidor. Al cliente se le devuelve un
+    // mensaje genérico para no exponer trazas ni información interna.
     console.error(error);
     return res.status(500).json({ error: "Error interno del servidor." });
 });
 
-// Iniciar servidor
-app.listen(PORT, () => {
-    console.log(`GameShelf API iniciada en http://localhost:${PORT}`);
+// Iniciar servidor. Render necesita escuchar en 0.0.0.0.
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`GameShelf API escuchando en el puerto ${PORT}`);
     console.log(`CORS permitido para: ${origenesPermitidos.join(", ")}`);
     console.log(
         process.env.API_KEY
