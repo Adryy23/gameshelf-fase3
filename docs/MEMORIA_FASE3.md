@@ -173,6 +173,7 @@ responden. Render la usa como health check.
 Variable:
 
 ```text
+NODE_VERSION=22
 VITE_API_URL=https://<backend>.onrender.com
 ```
 

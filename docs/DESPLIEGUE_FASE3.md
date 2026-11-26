@@ -127,6 +127,7 @@ Crear un **Static Site** conectado al mismo repositorio.
 
 | Variable | Valor |
 |---|---|
+| `NODE_VERSION` | `22` |
 | `VITE_API_URL` | `https://<backend>.onrender.com` |
 
 Vite incrusta `VITE_API_URL` en el JavaScript del build. Si se cambia esa

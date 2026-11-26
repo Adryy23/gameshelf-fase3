@@ -215,7 +215,7 @@ Las escrituras requieren `x-api-key`.
 | Root Directory | `gameshelf-frontend` |
 | Build Command | `npm install && npm run build` |
 | Publish Directory | `dist` |
-| Variable | `VITE_API_URL=https://<backend>` |
+| Variable | `NODE_VERSION=22`, `VITE_API_URL=https://<backend>` |
 
 Orden: Backend → Frontend → actualizar `FRONTEND_URL` del Backend y
 redesplegar. El Backend va primero porque el Frontend necesita su URL en el

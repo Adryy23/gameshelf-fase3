@@ -144,6 +144,7 @@ FRONTEND_URL=https://<frontend>.onrender.com
 Variable de entorno del Frontend:
 
 ```text
+NODE_VERSION=22
 VITE_API_URL=https://<backend>.onrender.com
 ```
 

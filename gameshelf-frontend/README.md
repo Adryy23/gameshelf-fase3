@@ -350,6 +350,7 @@ El Frontend se publica como **Static Site**:
 La variable `VITE_API_URL` debe apuntar a la URL pública del Backend:
 
 ```env
+NODE_VERSION=22
 VITE_API_URL=https://<backend>.onrender.com
 ```
 
