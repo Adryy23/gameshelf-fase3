@@ -25,6 +25,7 @@ La aplicación no usa mocks: el Frontend consume la API real del Backend.
 cd gameshelf-api
 Copy-Item .env.example .env
 npm install
+npx prisma generate
 npx prisma migrate deploy
 npm run db:seed
 npm start
@@ -113,7 +114,7 @@ Los archivos `.env` reales no se suben al repositorio. Solo se entregan los
 | Tipo | Web Service |
 | Runtime | Node |
 | Root Directory | `gameshelf-api` |
-| Build Command | `npm install` |
+| Build Command | `npm install && npx prisma generate` |
 | Start Command | `npm run start:prod` |
 | Health Check Path | `/health` |
 | Plan | Free |

@@ -75,14 +75,15 @@ Crear un **Web Service** conectado al repositorio.
 | Name | `gameshelf-api` |
 | Root Directory | `gameshelf-api` |
 | Runtime | Node |
-| Build Command | `npm install` |
+| Build Command | `npm install && npx prisma generate` |
 | Start Command | `npm run start:prod` |
 | Health Check Path | `/health` |
 | Plan | Free |
 
-`npm install` ejecuta el `postinstall` del Backend, que genera el cliente de
-Prisma. `npm run start:prod` aplica las migraciones, ejecuta la semilla y
-arranca Express.
+El build instala las dependencias y genera el cliente de Prisma de forma
+explícita. No se usa `postinstall` porque en una instalación limpia sin `.env`
+podría fallar antes de tener las variables configuradas. `npm run start:prod`
+aplica las migraciones, ejecuta la semilla y arranca Express.
 
 ### Variables del Backend
 

@@ -135,7 +135,7 @@ aparece en el repositorio, en esta memoria ni en las capturas.
 | Servicio | Web Service |
 | Root Directory | `gameshelf-api` |
 | Runtime | Node |
-| Build Command | `npm install` |
+| Build Command | `npm install && npx prisma generate` |
 | Start Command | `npm run start:prod` |
 | Health Check Path | `/health` |
 | Plan | Free |
@@ -150,8 +150,10 @@ API_KEY=<clave-segura>
 FRONTEND_URL=https://<frontend>.onrender.com
 ```
 
-`npm install` ejecuta el `postinstall`, que genera el cliente de Prisma.
-`npm run start:prod` ejecuta las migraciones, la semilla y el servidor.
+El build ejecuta `npx prisma generate` de forma explícita para crear el cliente
+de Prisma. No se usa `postinstall` porque, en una instalación limpia sin `.env`,
+podría fallar antes de configurar las variables. `npm run start:prod` ejecuta
+las migraciones, la semilla y el servidor.
 
 La ruta `/health` permite comprobar que el servicio y la base de datos
 responden. Render la usa como health check.

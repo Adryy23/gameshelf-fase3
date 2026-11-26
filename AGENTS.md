@@ -97,6 +97,7 @@ D:\2 DAW\Framework (PDAUF)\
 cd gameshelf-api
 npm install
 Copy-Item .env.example .env
+npx prisma generate
 npx prisma migrate deploy
 npm run db:seed
 npm start
@@ -110,7 +111,8 @@ npm run db:deploy    # solo migraciones
 npm run db:seed      # solo semilla
 ```
 
-`npm install` ejecuta `postinstall: prisma generate`.
+El build de Render ejecuta `npm install && npx prisma generate`. No hay
+`postinstall` para que una instalación limpia sin `.env` no falle.
 
 ### Frontend
 
@@ -200,7 +202,7 @@ Las escrituras requieren `x-api-key`.
 |---|---|
 | Tipo | Web Service |
 | Root Directory | `gameshelf-api` |
-| Build Command | `npm install` |
+| Build Command | `npm install && npx prisma generate` |
 | Start Command | `npm run start:prod` |
 | Health Check Path | `/health` |
 | Variables | `NODE_VERSION=22`, `NODE_ENV=production`, `DATABASE_URL=file:./dev.db`, `API_KEY=<secreta>`, `FRONTEND_URL=https://<frontend>` |
@@ -270,6 +272,8 @@ material histórico y no forman parte de la entrega de la Fase 3.
   - aplica la semilla;
   - arranca en el puerto indicado;
   - `/health` responde `status: ok`.
+- Build limpio en una carpeta temporal: `npm ci` y `npx prisma generate`
+  generan el cliente de Prisma sin depender de `postinstall`.
 - Semilla ejecutada dos veces: 2 usuarios, 2 videojuegos y 1 reseña, sin
   duplicados.
 - CORS de producción: permite el origen de `FRONTEND_URL` y no devuelve

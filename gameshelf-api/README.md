@@ -17,6 +17,7 @@ Incluye:
 ```powershell
 npm install
 Copy-Item .env.example .env
+npx prisma generate
 npx prisma migrate deploy
 npm run db:seed
 npm start
@@ -49,6 +50,7 @@ final, y `API_KEY` debe ser distinta de la de local.
 npm start          # Arranca la API (sin migraciones)
 npm run start:prod # Migraciones + semilla + servidor (Render)
 npm run dev        # Node en modo watch
+npm run db:generate # Genera el cliente de Prisma
 npm run db:deploy  # Aplica migraciones
 npm run db:seed    # Aplica la semilla repetible
 npm run db:studio  # Abre Prisma Studio
@@ -89,7 +91,7 @@ curl.exe -X POST http://localhost:3000/videojuegos `
 | Ajuste | Valor |
 | --- | --- |
 | Root Directory | `gameshelf-api` |
-| Build Command | `npm install` |
+| Build Command | `npm install && npx prisma generate` |
 | Start Command | `npm run start:prod` |
 | Health Check Path | `/health` |
 
