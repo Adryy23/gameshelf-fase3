@@ -419,7 +419,7 @@ function App() {
       </main>
 
       <footer className="pie">
-        <span>GameShelf · Proyecto incremental Fase 2</span>
+        <span>GameShelf · Proyecto incremental Fase 3</span>
         <span>React + Vite · API Express + Prisma + SQLite</span>
       </footer>
 

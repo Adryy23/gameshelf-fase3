@@ -21,7 +21,7 @@ function Cabecera({
             GS
           </span>
           <div>
-            <p className="eyebrow">Proyecto incremental · Fase 2</p>
+            <p className="eyebrow">Proyecto incremental · Fase 3</p>
             <h1>GameShelf</h1>
             <p className="subtitulo">
               Tu biblioteca de videojuegos y las reseñas de la comunidad.
