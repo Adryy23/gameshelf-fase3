@@ -6,6 +6,7 @@
 **Centro:** IES Julio Verne (Bargas, Toledo)
 **Curso:** 2026–2027
 **Fase:** Bloque 3 — Git + GitHub + Render
+**Repositorio:** https://github.com/Adryy23/gameshelf-fase3
 
 > Borrador de trabajo. Antes de entregar hay que sustituir las URLs entre
 > `<...>` y añadir las capturas indicadas.
@@ -53,7 +54,8 @@ real, y las operaciones de escritura siguen protegidas con la cabecera
   Static Site. Cada push a la rama `main` puede lanzar un nuevo despliegue.
 
 El repositorio tiene una sola raíz Git, sin repositorios anidados, y la rama
-principal se llama `main`.
+principal se llama `main`. Está publicado en
+[github.com/Adryy23/gameshelf-fase3](https://github.com/Adryy23/gameshelf-fase3).
 
 ---
 
@@ -79,6 +81,7 @@ principal se llama `main`.
 │   ├── DESPLIEGUE_FASE3.md
 │   ├── INCIDENCIA_FASE3.md
 │   └── MEMORIA_FASE3.md
+├── render.yaml                 Blueprint de Render
 ├── .gitignore
 ├── .node-version
 └── README.md
@@ -157,6 +160,12 @@ las migraciones, la semilla y el servidor.
 
 La ruta `/health` permite comprobar que el servicio y la base de datos
 responden. Render la usa como health check.
+
+El repositorio incluye un Blueprint `render.yaml` que define el Web Service y el
+Static Site. Al aplicar el Blueprint, Render crea los dos servicios con estos
+comandos, variables y URLs cruzadas. `API_KEY` se pide en el panel y no se
+guarda en el repositorio. Si el Blueprint falla, la configuración manual de las
+secciones 6 y 7 produce el mismo resultado.
 
 ---
 

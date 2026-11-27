@@ -3,6 +3,11 @@
 Esta guía explica cómo pasar GameShelf de localhost a GitHub y Render. Está
 pensada para seguirla en orden y entender qué hace cada paso.
 
+> **Atajo:** el repositorio incluye `render.yaml`. En Render puedes usar
+> **New +** → **Blueprint** para crear los dos servicios automáticamente. La
+> sección 10 lo explica. Las secciones 3 y 4 son la alternativa manual y sirven
+> para entender cada ajuste.
+
 ---
 
 ## 1. Comprobar el proyecto en local
@@ -35,24 +40,21 @@ Si algo falla en local, no se despliega: primero se arregla.
 
 ## 2. Git y GitHub
 
-El repositorio ya está iniciado en la raíz del proyecto. Comprobar la rama:
+El repositorio ya está publicado en
+[github.com/Adryy23/gameshelf-fase3](https://github.com/Adryy23/gameshelf-fase3)
+con la rama `main`. Comprobar el remoto y la rama:
 
 ```powershell
-git branch --show-current
+git remote -v
+git status -sb
 ```
 
-Debe ser `main`. Si no lo es:
+Para subir cambios en el futuro:
 
 ```powershell
-git branch -M main
-```
-
-Crear un repositorio vacío en GitHub (sin README ni `.gitignore`, porque ya
-existen en el proyecto) y conectarlo:
-
-```powershell
-git remote add origin https://github.com/<usuario>/<repositorio>.git
-git push -u origin main
+git add .
+git commit -m "descripción del cambio"
+git push
 ```
 
 Comprobar que no se han subido secretos:
@@ -63,6 +65,14 @@ git ls-files | Select-String -Pattern '\.env$|\.db$|node_modules'
 
 No debe devolver nada. Si aparece un `.env` o una base de datos, hay que
 sacarla del índice con `git rm --cached` y añadirla al `.gitignore`.
+
+Si algún día hubiera que recrear el repositorio desde cero, se crearía vacío en
+GitHub y se conectaría con:
+
+```powershell
+git remote add origin https://github.com/<usuario>/<repositorio>.git
+git push -u origin main
+```
 
 ---
 
@@ -246,3 +256,34 @@ La incidencia concreta documentada está en
 - [ ] README y memoria actualizados.
 - [ ] Limitación de SQLite explicada.
 - [ ] Proyecto conservado para el Bloque 4.
+
+---
+
+## 10. Alternativa rápida: Blueprint `render.yaml`
+
+El archivo `render.yaml` de la raíz define los dos servicios y sus variables.
+Render lo lee y crea la infraestructura sin configurar cada campo a mano.
+
+1. Entrar en Render y elegir **New +** → **Blueprint**.
+2. Conectar el repositorio `Adryy23/gameshelf-fase3`.
+3. Seleccionar la rama `main`.
+4. Revisar los servicios `gameshelf-api` y `gameshelf-frontend`.
+5. Cuando Render pida `API_KEY`, escribir una clave larga y distinta de la
+   local. No se guarda en Git.
+6. Aplicar el Blueprint y esperar a que terminen los dos deploys.
+
+El Blueprint configura:
+
+- Backend: Root `gameshelf-api`, build `npm install && npx prisma generate`,
+  arranque `npm run start:prod`, health check `/health` y plan Free.
+- Frontend: Root `gameshelf-frontend`, build `npm install && npm run build`,
+  publicación en `dist`, Node 22 y `VITE_API_URL`.
+- `FRONTEND_URL` y `VITE_API_URL` se rellenan automáticamente con las URLs de
+  los servicios creados.
+- `DATABASE_URL=file:./dev.db` y `NODE_ENV=production`.
+
+Si el Blueprint falla, se pueden crear los servicios a mano siguiendo las
+secciones 3 y 4. El resultado debe ser el mismo.
+
+Después del despliegue hay que comprobar `/health`, probar el CRUD desde la URL
+pública y hacer las capturas. El Blueprint no sustituye esas pruebas.

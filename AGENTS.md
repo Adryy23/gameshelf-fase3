@@ -36,10 +36,15 @@ van protegidas con la cabecera `x-api-key`.
   - Logs de peticiones para diagnosticar incidencias.
   - README, guía de despliegue, incidencia y borrador de memoria.
 - La rama local se ha renombrado a `main`.
-- **Todavía no hay repositorio remoto de GitHub ni servicios de Render
-  creados.** No hay credenciales ni CLI de GitHub/Render instaladas. Por eso
-  las URLs públicas están pendientes y aparecen como `<...>` en la
-  documentación.
+- **El repositorio ya está publicado en GitHub:**
+  `https://github.com/Adryy23/gameshelf-fase3`.
+- **Todavía no hay servicios de Render creados.** No hay credenciales de Render
+  en este equipo. Por eso las URLs públicas están pendientes y aparecen como
+  `<...>` en la documentación.
+- Se ha añadido `render.yaml` para crear los dos servicios de Render como
+  Blueprint. El Blueprint está validado contra el esquema de Render.
+- La credencial de GitHub está guardada en el equipo y pertenece a `Adryy23`;
+  no se ha expuesto ningún token.
 - El archivo `Bloque 3_Proyecto incremental.docx` es material del enunciado y
   no forma parte del código.
 
@@ -78,6 +83,7 @@ D:\2 DAW\Framework (PDAUF)\
 │   ├── DESPLIEGUE_FASE3.md
 │   ├── INCIDENCIA_FASE3.md
 │   └── MEMORIA_FASE3.md
+├── render.yaml                  Blueprint de Render
 ├── .gitignore
 ├── .node-version
 ├── README.md
@@ -224,23 +230,29 @@ build; el Frontend va después porque el Backend necesita su origen para CORS.
 `VITE_API_URL` se incrusta en el build: si cambia, hay que reconstruir el
 Frontend.
 
+### Blueprint
+
+El repositorio incluye `render.yaml`, que crea los dos servicios y enlaza
+`FRONTEND_URL` y `VITE_API_URL` con las URLs de Render. Se aplica desde
+**New +** → **Blueprint**. `API_KEY` se pide en el panel y no se versiona. Si el
+Blueprint falla, se usa la configuración manual de las tablas anteriores.
+
 ---
 
 ## 9. Git y GitHub
 
 - Repositorio Git en la raíz, sin repositorios anidados.
 - Rama principal: `main`.
-- No hay remoto configurado todavía.
+- Remoto: `https://github.com/Adryy23/gameshelf-fase3.git`.
 - `.gitignore` excluye `node_modules`, `dist`, `.env`, `*.db`, `generated`,
   `target`, `.zip` y `gameshelf-api/backend/`.
 - `gameshelf-api/prisma/dev.db` está fuera del índice de Git.
 - Historial con más de 8 commits.
 
-Para publicar:
+Para publicar cambios:
 
 ```powershell
-git remote add origin https://github.com/<usuario>/<repositorio>.git
-git push -u origin main
+git push
 ```
 
 Render puede desplegar automáticamente cada push a `main`. El rollback se hace
@@ -282,6 +294,8 @@ material histórico y no forman parte de la entrega de la Fase 3.
   `POST /videojuegos -> 401 (33 ms)`.
 - CRUD local: GET, POST, PATCH y DELETE correctos.
 - Frontend: `npm run lint` y `npm run build` correctos.
+- `render.yaml` validado contra el esquema oficial de Render.
+- Repositorio publicado en GitHub con la rama `main`.
 - No hay `.env`, `.db`, `node_modules` ni `dist` versionados.
 
 ---

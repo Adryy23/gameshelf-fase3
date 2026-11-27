@@ -104,8 +104,27 @@ Los archivos `.env` reales no se suben al repositorio. Solo se entregan los
 
 ## 4. Despliegue en Render
 
-> Esta sección deja la configuración preparada. Los servicios deben crearse
-> con la cuenta de Render del autor y las URLs deben completarse después.
+> El repositorio ya está publicado en
+> [github.com/Adryy23/gameshelf-fase3](https://github.com/Adryy23/gameshelf-fase3).
+> Los servicios de Render todavía no están creados.
+
+### 4.0. Opción rápida: Blueprint `render.yaml`
+
+El repositorio incluye un archivo `render.yaml` que define los dos servicios.
+En Render:
+
+1. Entrar en **New +** → **Blueprint**.
+2. Conectar el repositorio `Adryy23/gameshelf-fase3`.
+3. Render lee `render.yaml` y muestra los servicios `gameshelf-api` y
+   `gameshelf-frontend`.
+4. Escribir una `API_KEY` segura cuando la pida y aplicar el Blueprint.
+
+El Blueprint configura automáticamente el build, el arranque, el health check,
+la versión de Node y las URLs cruzadas entre Frontend y Backend. Después hay que
+comprobar que los dos deploys terminan correctamente y probar el CRUD público.
+
+Las secciones 4.1 a 4.3 explican la misma configuración hecha a mano. Sirven
+para entender cada ajuste y como alternativa si el Blueprint falla.
 
 ### 4.1. Backend como Web Service
 
@@ -148,7 +167,7 @@ NODE_VERSION=22
 VITE_API_URL=https://<backend>.onrender.com
 ```
 
-### 4.3. Orden de despliegue
+### 4.3. Orden de despliegue manual
 
 1. Crear el Backend y comprobar que `/health` responde.
 2. Crear el Frontend con `VITE_API_URL` apuntando al Backend.
@@ -187,17 +206,18 @@ esta fase para mantener el proyecto sencillo.
 ## 6. Git, GitHub y despliegue automático
 
 - El repositorio Git está en la raíz del proyecto.
-- La rama principal es `main`.
+- El repositorio remoto es
+  [github.com/Adryy23/gameshelf-fase3](https://github.com/Adryy23/gameshelf-fase3).
+- La rama principal es `main` y ya está publicada.
 - `.gitignore` excluye `node_modules`, `dist`, `.env`, bases de datos,
   `generated`, `target` y archivos `.zip`.
 - `gameshelf-api/prisma/dev.db` no se versiona.
 - Hay más de 8 commits con hitos comprensibles.
 
-Para publicar en GitHub:
+Para publicar cambios:
 
 ```powershell
-git remote add origin https://github.com/<usuario>/<repositorio>.git
-git push -u origin main
+git push
 ```
 
 Render puede conectarse al repositorio y desplegar automáticamente cada push a
@@ -242,11 +262,11 @@ El detalle está en [`docs/INCIDENCIA_FASE3.md`](docs/INCIDENCIA_FASE3.md).
 
 ## 9. Enlaces de entrega
 
-> Completar después de crear el repositorio y los servicios en Render.
+> Completar las URLs de Render después de crear los servicios.
 
 | Recurso | URL |
 |---|---|
-| Repositorio GitHub | `https://github.com/<usuario>/<repositorio>` |
+| Repositorio GitHub | `https://github.com/Adryy23/gameshelf-fase3` |
 | Frontend público | `https://<frontend>.onrender.com` |
 | Backend público | `https://<backend>.onrender.com` |
 | Salud del Backend | `https://<backend>.onrender.com/health` |
