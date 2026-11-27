@@ -1,0 +1,44 @@
+# Render Blueprint de GameShelf — Fase 3.
+# Crea el Web Service del Backend y el Static Site del Frontend.
+# API_KEY se pide al aplicar el Blueprint y no se guarda en Git.
+
+services:
+  - type: web
+    name: gameshelf-api
+    runtime: node
+    rootDir: gameshelf-api
+    buildCommand: "npm install && npx prisma generate"
+    startCommand: "npm run start:prod"
+    healthCheckPath: /health
+    plan: free
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: "file:./dev.db"
+      - key: API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        fromService:
+          type: web
+          name: gameshelf-frontend
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: gameshelf-frontend
+    runtime: static
+    rootDir: gameshelf-frontend
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: dist
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: gameshelf-api
+          envVarKey: RENDER_EXTERNAL_URL
