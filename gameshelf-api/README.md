@@ -96,4 +96,6 @@ curl.exe -X POST http://localhost:3000/videojuegos `
 | Health Check Path | `/health` |
 
 Variables de producción: `NODE_VERSION`, `NODE_ENV`, `DATABASE_URL`, `API_KEY`
-y `FRONTEND_URL`. La guía completa está en `../docs/DESPLIEGUE_FASE3.md`.
+y `FRONTEND_URL`. La API pública está en
+<https://gameshelf-api-2vdr.onrender.com> y la explicación completa de GitHub y
+Render está en el [README principal](../README.md).

@@ -1,8 +1,8 @@
 # GameShelf — Proyecto incremental Fase 3
 
-Aplicación web de biblioteca de videojuegos y reseñas. La Fase 2 aporta el
-Frontend en **React + Vite** y la Fase 3 prepara el proyecto para **GitHub y
-Render**.
+Aplicación web de biblioteca de videojuegos y reseñas. La Fase 2 aportó el
+Frontend en **React + Vite** y la Fase 3 publica el proyecto en **GitHub y
+Render**, con despliegue automático y rollback ya probados.
 
 **Autor:** Adrián Botonero.
 **Asignatura:** Programación de Aplicaciones utilizando Frameworks (PDAUF).
@@ -104,9 +104,13 @@ Los archivos `.env` reales no se suben al repositorio. Solo se entregan los
 
 ## 4. Despliegue en Render
 
-> El repositorio ya está publicado en
-> [github.com/Adryy23/gameshelf-fase3](https://github.com/Adryy23/gameshelf-fase3).
-> Los servicios de Render todavía no están creados.
+> El repositorio está publicado en
+> [github.com/Adryy23/gameshelf-fase3](https://github.com/Adryy23/gameshelf-fase3)
+> y los dos servicios de Render están creados y en estado **Live**:
+>
+> - Frontend: <https://gameshelf-frontend-uhln.onrender.com>
+> - Backend: <https://gameshelf-api-2vdr.onrender.com>
+> - Salud del Backend: <https://gameshelf-api-2vdr.onrender.com/health>
 
 ### 4.0. Opción rápida: Blueprint `render.yaml`
 
@@ -120,8 +124,10 @@ En Render:
 4. Escribir una `API_KEY` segura cuando la pida y aplicar el Blueprint.
 
 El Blueprint configura automáticamente el build, el arranque, el health check,
-la versión de Node y las URLs cruzadas entre Frontend y Backend. Después hay que
-comprobar que los dos deploys terminan correctamente y probar el CRUD público.
+la versión de Node y las URLs cruzadas entre Frontend y Backend. En esta entrega
+el Blueprint ya se ha aplicado: los dos servicios están en **Live**, el
+autodespliegue está en **On Commit** y el CRUD se ha probado desde la URL
+pública.
 
 Las secciones 4.1 a 4.3 explican la misma configuración hecha a mano. Sirven
 para entender cada ajuste y como alternativa si el Blueprint falla.
@@ -145,7 +151,7 @@ NODE_VERSION=22
 NODE_ENV=production
 DATABASE_URL=file:./dev.db
 API_KEY=<clave-segura-de-produccion>
-FRONTEND_URL=https://<frontend>.onrender.com
+FRONTEND_URL=https://gameshelf-frontend-uhln.onrender.com
 ```
 
 `API_KEY` debe ser distinta de la clave usada en local.
@@ -164,7 +170,7 @@ Variable de entorno del Frontend:
 
 ```text
 NODE_VERSION=22
-VITE_API_URL=https://<backend>.onrender.com
+VITE_API_URL=https://gameshelf-api-2vdr.onrender.com
 ```
 
 ### 4.3. Orden de despliegue manual
@@ -220,10 +226,15 @@ Para publicar cambios:
 git push
 ```
 
-Render puede conectarse al repositorio y desplegar automáticamente cada push a
-`main`. Para comprobar el autodespliegue: hacer un cambio pequeño, commit,
-push y revisar **Events** y **Logs** del servicio. Para volver atrás, usar la
-opción de rollback o redesplegar un commit anterior desde el panel de Render.
+Render está conectado al repositorio y despliega automáticamente cada push a
+`main` (opción **On Commit**). El autodespliegue se comprobó con el commit
+`d76f940`, que cambia la interfaz a Fase 3, y el rollback se probó volviendo al
+commit anterior `b9d0491`. Después se restauró la versión final con **Manual
+Deploy → Deploy latest commit** y la web pública volvió a mostrar Fase 3.
+
+Para volver atrás en el futuro, usar **Rollback** o **Deploy previous commit**
+desde el panel de Render. El rollback también genera un evento y un nuevo
+deploy.
 
 ---
 
@@ -241,7 +252,11 @@ petición llegaba correctamente y que el fallo estaba en la autenticación, no
 en la ruta. La solución fue introducir en el Frontend la misma clave del
 Backend.
 
-El detalle está en [`docs/INCIDENCIA_FASE3.md`](docs/INCIDENCIA_FASE3.md).
+Para localizarla en Render se abre el servicio del Backend, se entra en
+**Logs** y se busca la línea del `401`. Después se revisa que `API_KEY` esté
+configurada y que la clave escrita en la interfaz coincida exactamente, sin
+espacios. Si se cambia `API_KEY` en Render, hay que actualizarla también en la
+interfaz.
 
 ---
 
@@ -262,27 +277,28 @@ El detalle está en [`docs/INCIDENCIA_FASE3.md`](docs/INCIDENCIA_FASE3.md).
 
 ## 9. Enlaces de entrega
 
-> Completar las URLs de Render después de crear los servicios.
-
 | Recurso | URL |
 |---|---|
-| Repositorio GitHub | `https://github.com/Adryy23/gameshelf-fase3` |
-| Frontend público | `https://<frontend>.onrender.com` |
-| Backend público | `https://<backend>.onrender.com` |
-| Salud del Backend | `https://<backend>.onrender.com/health` |
+| Repositorio GitHub | <https://github.com/Adryy23/gameshelf-fase3> |
+| Frontend público | <https://gameshelf-frontend-uhln.onrender.com> |
+| Backend público | <https://gameshelf-api-2vdr.onrender.com> |
+| Salud del Backend | <https://gameshelf-api-2vdr.onrender.com/health> |
 
-La guía detallada está en
-[`docs/DESPLIEGUE_FASE3.md`](docs/DESPLIEGUE_FASE3.md).
+La memoria de la Fase 3 se entrega en PDF aparte, fuera del ZIP del proyecto.
 
 ---
 
-## 10. Documentación
+## 10. Documentación y entrega
 
-- [README detallado del Frontend](gameshelf-frontend/README.md)
-- [Guía de despliegue](docs/DESPLIEGUE_FASE3.md)
-- [Incidencia de logs](docs/INCIDENCIA_FASE3.md)
-- [Borrador de memoria Fase 3](docs/MEMORIA_FASE3.md)
-- [Memoria PDF de la Fase 2](gameshelf-frontend/docs/memoria.pdf)
+- [README del Frontend](gameshelf-frontend/README.md)
+- `render.yaml`: define los dos servicios y sus variables.
+- `gameshelf-api/.env.example` y `gameshelf-frontend/.env.example`: variables
+  necesarias sin secretos.
+- La memoria de la Fase 3 se entrega en PDF aparte.
+
+El ZIP de entrega contiene el código y la configuración, pero no incluye
+`.env`, bases de datos, `node_modules`, `dist`, carpetas `docs` ni archivos de
+evidencias.
 
 ---
 

@@ -314,10 +314,11 @@ no se incluyen en el zip de entrega.
 
 ### Documentación de la entrega
 
-- `docs/memoria.pdf` — memoria de la Fase 2 (6 páginas, formato de la plantilla del IES Julio Verne).
-
-La memoria también se entrega en PDF junto al zip, en la carpeta de entrega.
-No se incluyen la fuente HTML, el guion de defensa oral ni la carpeta de capturas.
+- La memoria de la Fase 3 se entrega en PDF aparte, junto al ZIP del proyecto.
+- La memoria de la Fase 2 se conserva en el repositorio como histórico, pero no
+  forma parte de la entrega de esta fase.
+- No se incluyen la fuente HTML, el guion de defensa oral ni la carpeta de
+  capturas en el ZIP de entrega.
 
 ---
 
@@ -351,11 +352,12 @@ La variable `VITE_API_URL` debe apuntar a la URL pública del Backend:
 
 ```env
 NODE_VERSION=22
-VITE_API_URL=https://<backend>.onrender.com
+VITE_API_URL=https://gameshelf-api-2vdr.onrender.com
 ```
 
 Vite incrusta esa variable en el build. Si cambia la URL del Backend hay que
 volver a desplegar el Frontend; recargar la página no es suficiente.
 
-La guía completa de GitHub y Render está en
-[`../docs/DESPLIEGUE_FASE3.md`](../docs/DESPLIEGUE_FASE3.md).
+El Frontend público está en
+<https://gameshelf-frontend-uhln.onrender.com>. La explicación completa de
+GitHub y Render está en el [README principal](../README.md).
